@@ -209,15 +209,16 @@ footer.site a:hover{color:var(--yellow)}
 .sticky .btn{padding:14px 22px}
 @media (prefers-reduced-motion:reduce){.sticky{transition:none}}
 
-.toast{position:fixed;right:20px;top:90px;z-index:60;background:var(--black);color:var(--white);border-radius:18px;padding:18px 20px;max-width:340px;font-size:14px;transform:translateX(120%);transition:transform .3s ease}
-.toast.show{transform:none}
+.toast{position:fixed;right:20px;top:90px;z-index:60;background:var(--black);color:var(--white);border-radius:18px;padding:18px 20px;max-width:340px;font-size:14px;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .3s ease,visibility .3s}
+.toast.show{transform:none;visibility:visible}
 .toast b{display:block;color:var(--yellow);font-weight:600;margin-bottom:6px;font-size:15px}
 .toast ul{list-style:none}
-.concept{position:fixed;left:16px;bottom:88px;z-index:50;background:var(--black);color:var(--white);font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid #444}
-.concept b{color:var(--yellow);font-weight:600}
+.concept{background:var(--yellow);color:var(--black);font-size:13px;text-align:center;padding:7px 16px}
+.concept b{font-weight:600}
 </style>
 </head>
 <body>
+<div class="concept" role="note"><b>Concept for review.</b> Prices are placeholders.</div>
 
 <div class="bar">Free US shipping on every order. <strong>New batch arriving December 17.</strong></div>
 
@@ -386,7 +387,6 @@ footer.site a:hover{color:var(--yellow)}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="concept" role="note"><b>Concept for review.</b> Prices are placeholders.</div>
 
 <script>
 /* ---------- Config: confirm with Felix ---------- */
