@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Toss Game | Build your kit</title>
+<meta name="description" content="The Battle Toss game: hardwood unit, 20 red and 20 yellow balls, storage box and rules. Add a carry bag and extra team colors at 30% off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#CB333B; --red-dark:#A8262D; --yellow:#F8E508; --wood:#E8D2AC; --wood-dark:#C9A46B;
+  --black:#000; --white:#fff; --grey:#F3F3F3; --line:#DEDEDE; --muted:#555; --green-ok:#1E7A46;
+  --display:"Big Shoulders Display", Impact, sans-serif; --body:Poppins, system-ui, sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--black);background:var(--white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.92}
+h2{font-size:clamp(44px,6vw,80px)}
+p.lede{font-size:18px;max-width:56ch;color:#222}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px/1 var(--body);padding:18px 28px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-yellow{background:var(--yellow);color:var(--black)}
+
+.bar{background:var(--black);color:var(--white);font-size:13px;text-align:center;padding:9px 16px}
+.bar strong{color:var(--yellow);font-weight:600}
+header.site{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:32px;height:72px}
+header.site .logo img{height:40px;width:auto}
+header.site nav{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+header.site nav a{text-decoration:none}
+header.site nav a:hover{color:var(--red)}
+.cart-link{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none}
+.cart-link span{background:var(--red);color:var(--white);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+@media (max-width:860px){header.site nav{display:none}.cart-link{margin-left:auto}}
+
+/* product top */
+.pdp{padding:40px 0 100px}
+.pdp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.gallery{position:sticky;top:96px}
+.main-img{background:var(--grey);border-radius:28px;overflow:hidden;aspect-ratio:1}
+.main-img img{width:100%;height:100%;object-fit:contain;padding:28px;transition:opacity .2s}
+.thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
+.thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:1;cursor:pointer;padding:0}
+.thumbs button[aria-current="true"]{border-color:var(--black)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs a{text-decoration:none}
+.buy h1{font-size:clamp(52px,6vw,78px);margin-bottom:10px}
+.rating{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:22px}
+.rating .stars{color:var(--red);letter-spacing:2px}
+.rating a{color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.price-row .now{font-family:var(--display);font-weight:900;font-size:48px;line-height:1}
+.price-row .tag{font-size:14px;color:var(--muted)}
+.ship-note{font-size:14px;color:var(--green-ok);font-weight:500;margin-bottom:28px}
+.inbox{background:var(--grey);border-radius:20px;padding:22px 24px;margin-bottom:36px}
+.inbox h2{font-size:28px;margin-bottom:12px}
+.inbox ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.inbox li{font-size:15px;padding-left:26px;position:relative}
+.inbox li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.inbox li:nth-child(2)::before{background:linear-gradient(90deg,var(--red) 50%,var(--yellow) 50%)}
+
+.builder-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:6px}
+.builder-head h2{font-size:40px}
+.builder-head .off{background:var(--yellow);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.builder-sub{font-size:15px;color:var(--muted);margin-bottom:18px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+.presets button{border:2px solid var(--line);background:var(--white);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;transition:border-color .15s}
+.presets button b{display:block;font-weight:600;font-size:15px}
+.presets button span{font-size:13px;color:var(--muted)}
+.presets button[aria-pressed="true"]{border-color:var(--black);background:var(--black);color:var(--white)}
+.presets button[aria-pressed="true"] span{color:#cfcfcf}
+
+.step-label{font-weight:600;font-size:15px;margin:0 0 10px}
+.bag{position:relative;display:grid;grid-template-columns:72px 1fr auto auto;gap:16px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 16px 12px 12px;cursor:pointer;margin-bottom:26px;transition:border-color .15s}
+.bag:has(input:checked){border-color:var(--black)}
+.bag img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:var(--grey)}
+.bag b{display:block;font-weight:600}
+.bag small{font-size:13px;color:var(--muted)}
+.bag .p{text-align:right;font-weight:600}
+.bag .p s{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.bag input{position:absolute;opacity:0;pointer-events:none}
+.check{width:26px;height:26px;border-radius:8px;border:2px solid var(--black);display:inline-grid;place-items:center;margin-left:12px;vertical-align:middle}
+.bag:has(input:checked) .check{background:var(--black)}
+.bag:has(input:checked) .check::after{content:"";width:7px;height:12px;border:solid var(--white);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bag:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.color{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 10px 10px 12px;transition:border-color .15s}
+.color.on{border-color:var(--black)}
+.dot{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset -3px -3px 0 rgba(0,0,0,.22)}
+.dot.light{border:1px solid #bbb;box-shadow:inset -3px -3px 0 rgba(0,0,0,.08)}
+.color .nm{flex:1;font-size:14px;line-height:1.25}
+.color .nm b{display:block;font-weight:600}
+.color .nm small{color:var(--muted)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:30px;height:30px;border:0;background:none;font-size:18px;cursor:pointer;border-radius:50%}
+.qty button:hover{background:var(--grey)}
+.qty output{min-width:18px;text-align:center;font-weight:600;font-size:14px}
+.colors-note{font-size:13px;color:var(--muted);margin-bottom:28px}
+
+.summary{border-top:2px solid var(--black);padding-top:18px}
+.summary h3{font-family:var(--body);text-transform:none;font-weight:600;font-size:16px;line-height:1.4;margin-bottom:8px}
+.lines{list-style:none;font-size:15px;margin-bottom:12px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines li span:last-child{white-space:nowrap;font-weight:500}
+.lines li s{color:var(--muted);font-weight:400;margin-right:6px;font-size:13px}
+.totals{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+.totals .t{font-family:var(--display);font-weight:900;font-size:44px;line-height:1}
+.saved{font-size:14px;color:var(--green-ok);font-weight:600;min-height:22px;margin-bottom:16px}
+.add{width:100%;font-size:18px;padding:22px}
+.assure{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+@media (max-width:960px){
+  .pdp .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .gallery{position:static}
+  .thumbs{grid-template-columns:repeat(7,64px);overflow-x:auto}
+  .presets{grid-template-columns:1fr}
+  .colors{grid-template-columns:1fr}
+  .inbox ul{grid-template-columns:1fr}
+}
+
+/* compare */
+.compare{background:var(--grey);padding:110px 0}
+.compare h2{margin-bottom:16px}
+.compare p.lede{margin-bottom:44px}
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:24px;overflow:hidden;font-size:16px}
+th,td{padding:18px 24px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;background:var(--white)}
+thead th:last-child{background:var(--black);color:var(--white)}
+tbody td:last-child{background:#FAFAFA;font-weight:500}
+tbody th{font-weight:500;color:#333;width:40%}
+td .no{color:#999}
+tfoot td,tfoot th{border:0;font-weight:600;font-size:18px}
+tfoot td:last-child{background:#FAFAFA}
+@media (max-width:700px){th,td{padding:12px 12px;font-size:14px}thead th{font-size:22px}}
+
+/* why */
+.why{padding:110px 0}
+.why h2{margin-bottom:48px;max-width:14ch}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.why-grid div{border-top:2px solid var(--black);padding:22px 0 34px}
+.why-grid h3{font-size:34px;margin-bottom:10px}
+.why-grid p{color:#333;max-width:48ch}
+@media (max-width:860px){.why{padding:72px 0}.why-grid{grid-template-columns:1fr}}
+
+/* how */
+.how{background:var(--black);color:var(--white);padding:110px 0}
+.how .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.how h2{margin-bottom:36px}
+.how ol{list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:20px 0;border-top:1px solid #333}
+.how li::before{content:counter(s);grid-row:span 2;font-family:var(--display);font-weight:900;font-size:48px;line-height:1;color:var(--yellow)}
+.how li b{font-weight:600;font-size:18px}
+.how li span{color:#bdbdbd}
+.how video{width:100%;border-radius:24px;aspect-ratio:9/12;object-fit:cover;background:#111}
+@media (max-width:860px){.how{padding:72px 0}.how .wrap{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{padding:110px 0}
+.reviews .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.reviews .top p{color:var(--muted);font-size:14px;max-width:36ch}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+blockquote{background:var(--grey);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+blockquote .stars{color:var(--red);letter-spacing:2px}
+blockquote p{font-size:17px;line-height:1.5}
+blockquote footer{font-size:14px}
+blockquote footer b{display:block;font-weight:600}
+.widget-slot{margin-top:28px;border:2px dashed var(--line);border-radius:18px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:960px){.quotes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.reviews{padding:72px 0}.quotes{grid-template-columns:1fr}}
+
+/* faq */
+.faq{padding:0 0 110px}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px}
+details{border-top:2px solid var(--black)}
+details:last-child{border-bottom:2px solid var(--black)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-family:var(--display);font-size:34px;font-weight:900;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:#333;max-width:62ch}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:24px}}
+
+footer.site{background:var(--black);color:#cfcfcf;padding:56px 0 110px;font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center}
+footer.site img{height:44px;width:auto}
+footer.site a{text-decoration:none}
+footer.site a:hover{color:var(--yellow)}
+
+/* sticky bar (shows when buy button scrolls away) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--white);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .wrap{display:flex;align-items:center;gap:16px;height:76px}
+.sticky .what{flex:1;min-width:0}
+.sticky .what b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .what span{font-size:13px;color:var(--muted)}
+.sticky .btn{padding:14px 22px}
+@media (prefers-reduced-motion:reduce){.sticky{transition:none}}
+
+.toast{position:fixed;right:20px;top:90px;z-index:60;background:var(--black);color:var(--white);border-radius:18px;padding:18px 20px;max-width:340px;font-size:14px;transform:translateX(120%);transition:transform .3s ease}
+.toast.show{transform:none}
+.toast b{display:block;color:var(--yellow);font-weight:600;margin-bottom:6px;font-size:15px}
+.toast ul{list-style:none}
+.concept{position:fixed;left:16px;bottom:88px;z-index:50;background:var(--black);color:var(--white);font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid #444}
+.concept b{color:var(--yellow);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="bar">Free US shipping on every order. <strong>New batch arriving December 17.</strong></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Battle Toss home"><img src="https://battletoss.com/cdn/shop/files/BattleToss_red_black_1_f35b98d3-c898-4384-9dee-af26dfbd4251.png?width=300" alt="Battle Toss"></a>
+    <nav aria-label="Main">
+      <a href="index.html#play">How it plays</a>
+      <a href="#compare">Game or kit</a>
+      <a href="#reviews">Reviews</a>
+      <a href="index.html#stores">Find a store</a>
+    </nav>
+    <a class="cart-link" href="#" aria-label="Cart">Cart <span id="cartCount">0</span></a>
+  </div>
+</header>
+
+<main>
+<section class="pdp">
+  <div class="wrap">
+    <div class="gallery">
+      <div class="main-img"><img id="mainImg" src="https://battletoss.com/cdn/shop/files/Battle_Toss_2025-03-29_14.png?width=1200" alt="Battle Toss hardwood game unit with red and yellow balls"></div>
+      <div class="thumbs" id="thumbs" aria-label="Product photos"></div>
+    </div>
+
+    <div class="buy">
+      <div class="crumbs"><a href="index.html">Home</a> / The game</div>
+      <h1>Battle Toss® game</h1>
+      <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="#reviews">Read verified reviews</a></div>
+      <div class="price-row"><span class="now" data-price="game">$149</span><span class="tag">Standard box, ready to play</span></div>
+      <div class="ship-note">Free US shipping. New batch arrives December 17.</div>
+
+      <div class="inbox">
+        <h2>In the box</h2>
+        <ul>
+          <li>Hardwood game unit</li>
+          <li>20 red and 20 yellow balls</li>
+          <li>Ball storage box with stopper</li>
+          <li>Rules for 4 game modes</li>
+        </ul>
+      </div>
+
+      <div id="addons">
+        <div class="builder-head"><h2>Build your kit</h2><span class="off">Add-ons 30% off with the game</span></div>
+        <p class="builder-sub">Optional. Start from a preset or pick your own mix.</p>
+
+        <div class="presets" role="group" aria-label="Kit presets">
+          <button type="button" data-preset="game" aria-pressed="false"><b>Just the game</b><span data-price="game">$149</span></button>
+          <button type="button" data-preset="complete" aria-pressed="false"><b>Complete kit</b><span>Bag + 2 ball packs</span></button>
+          <button type="button" data-preset="every" aria-pressed="false"><b>Every color</b><span>Bag + 6 new colors</span></button>
+        </div>
+
+        <p class="step-label">Carry bag</p>
+        <label class="bag">
+          <img src="https://battletoss.com/cdn/shop/files/Screenshot2026-01-21at6.34.56PM.png?width=200" alt="">
+          <span><b>Battle Toss® carry bag</b><small>Holds the folded game and all your balls</small></span>
+          <span class="p"><span id="bagPrice">$20.99</span><s id="bagWas">$29.99</s></span>
+          <input type="checkbox" id="bag"><span class="check" aria-hidden="true"></span>
+        </label>
+
+        <p class="step-label">Extra ball packs <span style="font-weight:400;color:var(--muted)">(20 balls each)</span></p>
+        <div class="colors" id="colors"></div>
+        <p class="colors-note">Each extra color lets one more team play. Same colors refill lost balls.</p>
+      </div>
+
+      <div class="summary" id="summary">
+        <h3>Your order, item by item</h3>
+        <ul class="lines" id="lines"></ul>
+        <div class="totals"><span>Total</span><span class="t" id="total">$149</span></div>
+        <div class="saved" id="saved"></div>
+        <button class="btn btn-red add" id="addBtn" type="button">Add to cart</button>
+        <div class="assure"><span>Free US shipping</span><span>Secure checkout</span><span>Damaged in transit? We replace it free</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <h2>Game or kit?</h2>
+    <p class="lede">Same game in both. The kit adds the bag and two more team colors, so up to four teams can play and it all packs up together.</p>
+    <table>
+      <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Item</span></th><th scope="col">The game</th><th scope="col">Complete kit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hardwood game unit</th><td>Included</td><td>Included</td></tr>
+        <tr><th scope="row">Red and yellow balls</th><td>20 of each</td><td>20 of each</td></tr>
+        <tr><th scope="row">Ball storage box and rules</th><td>Included</td><td>Included</td></tr>
+        <tr><th scope="row">Carry bag</th><td><span class="no">Not included</span></td><td>Included</td></tr>
+        <tr><th scope="row">Extra 20-ball packs</th><td><span class="no">None</span></td><td>2, colors you choose</td></tr>
+        <tr><th scope="row">Teams that can play</th><td>2</td><td>Up to 4</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Price</th><td data-price="game">$149</td><td data-price="kit">$197.97</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Why people keep playing.</h2>
+    <div class="why-grid">
+      <div><h3>Adults actually want to play</h3><p>The aim of cornhole with the strategy of Connect Four. Competitive enough that grown-ups start trash-talking by round two.</p></div>
+      <div><h3>Sets up in 60 seconds</h3><p>Two screws, no tools. Stand it on the ground or hang it on a wall.</p></div>
+      <div><h3>Built from hardwood</h3><p>A solid hardwood frame that lives in your trunk, garage or game room. Bring it inside after outdoor play to protect the finish.</p></div>
+      <div><h3>Every age can win</h3><p>A lucky toss can beat a good one, so kids stay in it. Strategy wins over time, so adults stay hooked.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div>
+      <h2>How it plays.</h2>
+      <ol>
+        <li><b>Set it up.</b><span>Pop out the stand or hang it. Indoors or out.</span></li>
+        <li><b>Toss into the basket.</b><span>Two teams, red and yellow. Each ball drops into the column it lands in.</span></li>
+        <li><b>Get four in a row.</b><span>Across, up or diagonal. Then switch to Speed Toss, Ball Bounce or Solitary.</span></li>
+      </ol>
+    </div>
+    <video controls preload="none" playsinline poster="https://battletoss.com/cdn/shop/files/preview_images/c96327c7e20c40fd99719c4ac68f5865.thumbnail.0000000000_600x.jpg"><source src="https://battletoss.com/cdn/shop/videos/c/vp/c96327c7e20c40fd99719c4ac68f5865/c96327c7e20c40fd99719c4ac68f5865.HD-1080p-3.3Mbps-91391163.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="top">
+      <h2>Verified reviews.</h2>
+      <p>Excerpts from verified buyers. The live Judge.me widget goes below with the full count and rating.</p>
+    </div>
+    <div class="quotes">
+      <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>“It is LITERALLY two screws and no tools and it took just a few minutes!”</p><footer><b>Amy Zambrano</b>Verified buyer</footer></blockquote>
+      <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>“The toddlers will get HOURS of simple play from this and it was fun for my grown son and I to compete with!”</p><footer><b>Angie</b>Verified buyer</footer></blockquote>
+      <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>“Unit is well built and compact and fits nicely into this bag.”</p><footer><b>Elizabeth A Shrome</b>Verified buyer, carry bag</footer></blockquote>
+      <blockquote><div class="stars" aria-label="5 stars">★★★★★</div><p>“This game is so fun and can make your own variations for winning. Customer service is fantastic.”</p><footer><b>Verified buyer</b>Battle Toss game</footer></blockquote>
+    </div>
+    <div class="widget-slot">Judge.me reviews widget renders here on the live site</div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Before you ask.</h2>
+    <div>
+      <details open><summary>What's the difference between the game and the kit?</summary><p>The game is the standard box: hardwood unit, 20 red and 20 yellow balls, ball storage box and rules. The kit is the same game plus a carry bag and two extra 20-ball packs in colors you choose.</p></details>
+      <details><summary>Why are add-ons cheaper here?</summary><p>The bag and ball packs are 30% off when you buy them with a game. Bought on their own later, they're full price.</p></details>
+      <details><summary>What wood is it made from?</summary><p>Hardwoods chosen for durability and a clean finish. If you play outside, bring it in afterwards to protect the finish.</p></details>
+      <details><summary>I lost some balls. Can I get more?</summary><p>Yes. Ball packs come in 8 colors, 20 balls each, with free shipping.</p></details>
+      <details><summary>My game arrived damaged. What do I do?</summary><p>Email a photo to battletoss@disruptiveitems.com. We'll send the replacement part or a new game at no charge.</p></details>
+      <details><summary>Can I hang it on a wall?</summary><p>Yes. On drywall, use standard plastic drywall anchors and screws.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="https://battletoss.com/cdn/shop/files/footer-logo_388245db-d414-413c-86bd-e326057cd20b.png?width=300" alt="Battle Toss">
+    <span>battletoss@disruptiveitems.com</span>
+    <span>© 2026 Battle Toss®</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="wrap">
+    <div class="what"><b id="stickyName">Battle Toss® game</b><span id="stickyTotal">$149</span></div>
+    <button class="btn btn-red" type="button" id="stickyAdd" tabindex="-1">Add to cart</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="concept" role="note"><b>Concept for review.</b> Prices are placeholders.</div>
+
+<script>
+/* ---------- Config: confirm with Felix ---------- */
+const PRICING = { game:149, bag:29.99, pack:19.99, addonOff:0.30 };
+
+/* Each line maps to a real Shopify product so the 3PL picks exactly what's listed.
+   On the live theme, replace handles with variant IDs and POST to /cart/add.js as { items:[{id, quantity}] }.
+   The 30% add-on discount should be an automatic Buy X Get Y discount: buy the game, get bag + ball packs 30% off. */
+const COLORS = [
+  { key:'red',    name:'Red',          hex:'#CB333B', handle:'red-ball-accessory-packs' },
+  { key:'yellow', name:'Yellow',       hex:'#F8E508', handle:'yellow-ball-accessory-pack' },
+  { key:'green',  name:'Forest green', hex:'#1F5E3A', handle:'battle-toss-ball-refill-pack-black-copy' },
+  { key:'purple', name:'Purple',       hex:'#6B3FA0', handle:'battle-toss-ball-refill-pack-navy-blue-copy' },
+  { key:'navy',   name:'Navy blue',    hex:'#1F2D5C', handle:'battle-toss-ball-refill-pack-navy-blue' },
+  { key:'orange', name:'Orange',       hex:'#F07A1A', handle:'battle-toss-ball-refill-pack-orange' },
+  { key:'black',  name:'Black',        hex:'#1A1A1A', handle:'battle-toss-ball-refill-pack-black' },
+  { key:'white',  name:'White',        hex:'#FFFFFF', handle:'battle-toss-ball-refill-pack-white', light:true }
+];
+const PRESETS = {
+  game:     { bag:false, packs:{} },
+  complete: { bag:true,  packs:{ green:1, purple:1 } },
+  every:    { bag:true,  packs:{ green:1, purple:1, navy:1, orange:1, black:1, white:1 } }
+};
+const IMAGES = [
+  { src:'Battle_Toss_2025-03-29_14.png', alt:'Battle Toss game unit with balls' },
+  { src:'Cover.png', alt:'Complete kit with carry bag and ball packs' },
+  { src:'Battle_Toss_2025-03-29_7.png', alt:'Close-up of the net basket' },
+  { src:'Battle_Toss_2025-03-29_9.png', alt:'Ball storage box full of red and yellow balls' },
+  { src:'BT_CR-0033.png', alt:'Battle Toss on a backyard lawn' },
+  { src:'image_79_1.png', alt:'Battle Toss mounted on a wall' },
+  { src:'Screenshot2026-01-21at6.34.56PM.png', alt:'Carry bag' }
+];
+const CDN = 'https://battletoss.com/cdn/shop/files/';
+
+/* ---------- State ---------- */
+const state = { bag:false, packs:{} };
+const off = v => Math.round(v*(1-PRICING.addonOff)*100)/100;
+const fmt = v => '$' + (Number.isInteger(v) ? v : v.toFixed(2));
+const $ = id => document.getElementById(id);
+
+/* Static prices */
+(function(){
+  const kit = PRICING.game + off(PRICING.bag) + 2*off(PRICING.pack);
+  document.querySelectorAll('[data-price]').forEach(el=>{
+    el.textContent = el.dataset.price==='game' ? fmt(PRICING.game) : fmt(Math.round(kit*100)/100);
+  });
+  $('bagPrice').textContent = fmt(off(PRICING.bag));
+  $('bagWas').textContent = fmt(PRICING.bag);
+})();
+
+/* Gallery */
+const thumbs = $('thumbs');
+function showImg(i){
+  $('mainImg').src = CDN + IMAGES[i].src + '?width=1200';
+  $('mainImg').alt = IMAGES[i].alt;
+  [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current', j===i));
+}
+IMAGES.forEach((im,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show photo: '+im.alt);
+  b.innerHTML='<img src="'+CDN+im.src+'?width=160" alt="" loading="lazy">';
+  b.addEventListener('click',()=>showImg(i)); thumbs.appendChild(b);
+});
+showImg(0);
+
+/* Color rows */
+const colorsEl = $('colors');
+COLORS.forEach(c=>{
+  const row=document.createElement('div'); row.className='color'; row.dataset.key=c.key;
+  row.innerHTML =
+    '<span class="dot'+(c.light?' light':'')+'" style="background:'+c.hex+'"></span>'+
+    '<span class="nm"><b>'+c.name+'</b><small>'+fmt(off(PRICING.pack))+' <s>'+fmt(PRICING.pack)+'</s></small></span>'+
+    '<span class="qty"><button type="button" aria-label="Remove one '+c.name+' pack">−</button><output aria-live="polite">0</output><button type="button" aria-label="Add one '+c.name+' pack">+</button></span>';
+  const [minus,plus]=row.querySelectorAll('button');
+  minus.addEventListener('click',()=>{ state.packs[c.key]=Math.max(0,(state.packs[c.key]||0)-1); render(); });
+  plus.addEventListener('click',()=>{ state.packs[c.key]=Math.min(9,(state.packs[c.key]||0)+1); render(); });
+  colorsEl.appendChild(row);
+});
+
+$('bag').addEventListener('change',e=>{ state.bag=e.target.checked; render(); });
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
+
+function applyPreset(name){
+  const p=PRESETS[name]; state.bag=p.bag; state.packs={...p.packs};
+  render();
+  showImg(name==='game'?0:1);
+}
+
+function lines(){
+  const out=[{ name:'Battle Toss® game', qty:1, price:PRICING.game, was:null }];
+  if(state.bag) out.push({ name:'Carry bag', qty:1, price:off(PRICING.bag), was:PRICING.bag });
+  COLORS.forEach(c=>{ const q=state.packs[c.key]||0; if(q) out.push({ name:c.name+' ball pack', qty:q, price:off(PRICING.pack)*q, was:PRICING.pack*q }); });
+  return out;
+}
+
+function matchPreset(){
+  for(const [k,p] of Object.entries(PRESETS)){
+    if(p.bag!==state.bag) continue;
+    const keys=new Set([...Object.keys(p.packs),...Object.keys(state.packs).filter(x=>state.packs[x])]);
+    if([...keys].every(x=>(p.packs[x]||0)===(state.packs[x]||0))) return k;
+  }
+  return null;
+}
+
+function render(){
+  $('bag').checked = state.bag;
+  [...colorsEl.children].forEach(row=>{
+    const q=state.packs[row.dataset.key]||0;
+    row.querySelector('output').textContent=q; row.classList.toggle('on',q>0);
+  });
+  const ls=lines();
+  $('lines').innerHTML = ls.map(l=>'<li><span>'+(l.qty>1?l.qty+' × ':'')+l.name+'</span><span>'+(l.was?'<s>'+fmt(Math.round(l.was*100)/100)+'</s>':'')+fmt(Math.round(l.price*100)/100)+'</span></li>').join('');
+  const total=Math.round(ls.reduce((s,l)=>s+l.price,0)*100)/100;
+  const saved=Math.round(ls.reduce((s,l)=>s+(l.was?l.was-l.price:0),0)*100)/100;
+  $('total').textContent=fmt(total);
+  $('saved').textContent = saved>0 ? 'You save '+fmt(saved)+' on add-ons' : 'Add a bag or ball packs to save 30% on them';
+  const items = ls.reduce((s,l)=>s+l.qty,0);
+  $('addBtn').textContent = items>1 ? 'Add '+items+' items to cart' : 'Add to cart';
+  $('stickyAdd').textContent = $('addBtn').textContent;
+  const preset=matchPreset();
+  document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.preset===preset));
+  $('stickyName').textContent = preset==='complete' ? 'Battle Toss® complete kit' : preset==='every' ? 'Battle Toss® every-color kit' : (items>1 ? 'Battle Toss® game + '+(items-1)+' add-on'+(items>2?'s':'') : 'Battle Toss® game');
+  $('stickyTotal').textContent = fmt(total);
+}
+
+/* Add to cart (concept): shows exactly what would be added as separate line items */
+let cartCount=0;
+function addToCart(){
+  const ls=lines(); const n=ls.reduce((s,l)=>s+l.qty,0); cartCount+=n; $('cartCount').textContent=cartCount;
+  const t=$('toast');
+  t.innerHTML='<b>Added to cart</b><ul>'+ls.map(l=>'<li>'+(l.qty>1?l.qty+' × ':'')+l.name+'</li>').join('')+'</ul>';
+  t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3200);
+}
+$('addBtn').addEventListener('click',addToCart);
+$('stickyAdd').addEventListener('click',addToCart);
+
+/* Sticky bar appears once the main button is off screen */
+new IntersectionObserver(([e])=>{
+  const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+  $('sticky').classList.toggle('show',show);
+  $('sticky').setAttribute('aria-hidden',!show); $('stickyAdd').tabIndex = show?0:-1;
+}).observe($('addBtn'));
+
+/* Preset from landing page link: product.html?kit=complete */
+const q=new URLSearchParams(location.search).get('kit');
+applyPreset(PRESETS[q]?q:'game');
+</script>
+</body>
+</html>
