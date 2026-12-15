@@ -67,6 +67,7 @@ header.site nav a:hover{color:var(--red)}
 .ship-note{font-size:14px;color:var(--green-ok);font-weight:500;margin-bottom:28px}
 .inbox{background:var(--grey);border-radius:20px;padding:22px 24px;margin-bottom:36px}
 .inbox h2{font-size:28px;margin-bottom:12px}
+.inbox li.extra{font-weight:600}
 .inbox ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
 .inbox li{font-size:15px;padding-left:26px;position:relative}
 .inbox li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red)}
@@ -535,6 +536,9 @@ function render(){
   buildGallery();
   $('pdpTitle').textContent = preset==='complete' ? 'Battle Toss® complete kit' : preset==='every' ? 'Battle Toss® every-color kit' : items>1 ? 'Battle Toss® game + add-ons' : 'Battle Toss® game';
   $('pdpPrice').textContent = fmt(total);
+  const ib=document.querySelector('.inbox ul'); ib.querySelectorAll('.extra').forEach(e=>e.remove());
+  ls.slice(1).forEach(l=>{ const li=document.createElement('li'); li.className='extra'; li.textContent='+ '+(l.qty>1?l.qty+' × ':'')+l.name+(l.name.includes('ball pack')?' (20 balls)':''); ib.appendChild(li); });
+  document.querySelector('.inbox h2').textContent = items>1 ? 'In your order' : 'In the box';
   $('pdpTag').textContent = items>1 ? 'Game + carry bag and ball packs you picked'.replace(state.bag?'':'carry bag and ','') : 'Standard box, ready to play';
   document.querySelector('.crumbs').lastChild.textContent = ' / ' + (preset==='complete' ? 'The complete kit' : preset==='every' ? 'Every-color kit' : items>1 ? 'Custom kit' : 'The game');
 }
