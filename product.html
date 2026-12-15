@@ -51,7 +51,7 @@ header.site nav a:hover{color:var(--red)}
 .gallery{position:sticky;top:96px}
 .main-img{background:var(--grey);border-radius:28px;overflow:hidden;aspect-ratio:1}
 .main-img img{width:100%;height:100%;object-fit:contain;padding:28px;transition:opacity .2s}
-.thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
 .thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:1;cursor:pointer;padding:0}
 .thumbs button[aria-current="true"]{border-color:var(--black)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -125,7 +125,7 @@ header.site nav a:hover{color:var(--red)}
 @media (max-width:960px){
   .pdp .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .gallery{position:static}
-  .thumbs{grid-template-columns:repeat(7,64px);overflow-x:auto}
+  .thumbs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;overflow-x:auto;padding-bottom:4px}
   .presets{grid-template-columns:1fr}
   .colors{grid-template-columns:1fr}
   .inbox ul{grid-template-columns:1fr}
@@ -246,9 +246,9 @@ footer.site a:hover{color:var(--yellow)}
 
     <div class="buy">
       <div class="crumbs"><a href="index.html">Home</a> / The game</div>
-      <h1>Battle Toss® game</h1>
+      <h1 id="pdpTitle">Battle Toss® game</h1>
       <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="#reviews">Read verified reviews</a></div>
-      <div class="price-row"><span class="now" data-price="game">$149</span><span class="tag">Standard box, ready to play</span></div>
+      <div class="price-row"><span class="now" id="pdpPrice">$149</span><span class="tag" id="pdpTag">Standard box, ready to play</span></div>
       <div class="ship-note">Free US shipping. New batch arrives December 17.</div>
 
       <div class="inbox">
@@ -533,6 +533,9 @@ function render(){
   $('stickyName').textContent = preset==='complete' ? 'Battle Toss® complete kit' : preset==='every' ? 'Battle Toss® every-color kit' : (items>1 ? 'Battle Toss® game + '+(items-1)+' add-on'+(items>2?'s':'') : 'Battle Toss® game');
   $('stickyTotal').textContent = fmt(total);
   buildGallery();
+  $('pdpTitle').textContent = preset==='complete' ? 'Battle Toss® complete kit' : preset==='every' ? 'Battle Toss® every-color kit' : items>1 ? 'Battle Toss® game + add-ons' : 'Battle Toss® game';
+  $('pdpPrice').textContent = fmt(total);
+  $('pdpTag').textContent = items>1 ? 'Game + carry bag and ball packs you picked'.replace(state.bag?'':'carry bag and ','') : 'Standard box, ready to play';
   document.querySelector('.crumbs').lastChild.textContent = ' / ' + (preset==='complete' ? 'The complete kit' : preset==='every' ? 'Every-color kit' : items>1 ? 'Custom kit' : 'The game');
 }
 
