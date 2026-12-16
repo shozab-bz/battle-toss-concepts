@@ -51,7 +51,7 @@ header.site nav a:hover{color:var(--red)}
 .gallery{position:sticky;top:96px}
 .main-img{background:var(--grey);border-radius:28px;overflow:hidden;aspect-ratio:1}
 .main-img img{width:100%;height:100%;object-fit:contain;padding:28px;transition:opacity .2s}
-.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
 .thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:1;cursor:pointer;padding:0}
 .thumbs button[aria-current="true"]{border-color:var(--black)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -334,7 +334,7 @@ footer.site a:hover{color:var(--yellow)}
       <ol>
         <li><b>Set it up.</b><span>Choose Wall Mode or Ground Mode. Indoors or out.</span></li>
         <li><b>Toss and block.</b><span>Stand in front of the board and take turns landing balls in the basket. Each ball drops into the column it lands in.</span></li>
-        <li><b>Connect four.</b><span>Across, up, diagonal or a 2×2 square. Then try Speed Toss, Ball Bounce or Solitaire.</span></li>
+        <li><b>Connect four.</b><span>Horizontal, vertical, diagonal or a 2×2 Four Stack. Then try Speed Toss, Ball Bounce or Solitaire.</span></li>
       </ol>
     </div>
     <video controls preload="none" playsinline poster="https://battletoss.com/cdn/shop/files/preview_images/4bf2db6d0d0f458583ae0cedeeb56742.thumbnail.0000000000_600x.jpg"><source src="https://battletoss.com/cdn/shop/videos/c/vp/4bf2db6d0d0f458583ae0cedeeb56742/4bf2db6d0d0f458583ae0cedeeb56742.HD-720p-1.6Mbps-91390996.mp4" type="video/mp4"></video>
@@ -418,7 +418,8 @@ const GAME_IMAGES = [
   { src:'241104_BATTLE_TOSS-6.jpg', alt:'Battle Toss game in use' },
   { src:'Battle_Toss_2025-03-29_7.png', alt:'Close-up of the net basket' },
   { src:'Battle_Toss_2025-03-29_9.png', alt:'Ball storage box full of red and yellow balls' },
-  { src:'BT_CR-0033.png', alt:'Battle Toss in Ground Mode on a backyard lawn' },
+  { src:'assets/lifestyle/ground-family-bbq.jpg', alt:'Battle Toss in Ground Mode at a backyard cookout' },
+  { src:'assets/lifestyle/family-toss.jpg', alt:'A family playing Battle Toss in the park' },
   { src:'image_79_1.png', alt:'Battle Toss in Wall Mode' }
 ];
 const KIT_LEAD = [
@@ -437,6 +438,7 @@ function galleryFor(){
 }
 let IMAGES = GAME_IMAGES;
 const CDN = 'https://battletoss.com/cdn/shop/files/';
+const url = (src,w) => src.startsWith('assets/') ? src : CDN + src + '?width=' + w;
 
 /* ---------- State ---------- */
 const state = { bag:false, packs:{} };
@@ -457,7 +459,7 @@ const $ = id => document.getElementById(id);
 /* Gallery */
 const thumbs = $('thumbs');
 function showImg(i){
-  $('mainImg').src = CDN + IMAGES[i].src + '?width=1200';
+  $('mainImg').src = url(IMAGES[i].src,1200);
   $('mainImg').alt = IMAGES[i].alt;
   [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current', j===i));
 }
@@ -468,7 +470,7 @@ function buildGallery(force){
   galleryKey=key; IMAGES=next; thumbs.innerHTML='';
   IMAGES.forEach((im,i)=>{
     const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show photo: '+im.alt);
-    b.innerHTML='<img src="'+CDN+im.src+'?width=160" alt="" loading="lazy">';
+    b.innerHTML='<img src="'+url(im.src,160)+'" alt="" loading="lazy">';
     b.addEventListener('click',()=>showImg(i)); thumbs.appendChild(b);
   });
   showImg(0);
