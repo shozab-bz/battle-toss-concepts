@@ -195,9 +195,9 @@ footer.site a:hover{color:var(--yellow)}
 .win-grid figcaption{margin-top:16px}
 .win-grid figcaption b{display:block;font-weight:600;font-size:18px}
 .win-grid figcaption span{font-size:15px;color:#bdbdbd}
-.win-grid .easy b::after{content:"Easy mode";margin-left:10px;font-size:12px;font-weight:600;background:var(--yellow);color:var(--black);border-radius:999px;padding:3px 10px;vertical-align:2px}
+.win-grid .easy b::after{content:"Easy mode";white-space:nowrap;display:inline-block;margin-left:10px;font-size:12px;font-weight:600;background:var(--yellow);color:var(--black);border-radius:999px;padding:3px 10px;vertical-align:2px}
 .tbc{display:inline-block;margin-top:8px;font-size:12px;background:#333;color:var(--yellow);border-radius:6px;padding:3px 8px}
-@media (max-width:860px){.howwin{padding:64px 0}.win-grid{grid-template-columns:1fr 1fr;gap:20px}}
+@media (max-width:860px){.howwin{padding:64px 0}.win-grid{grid-template-columns:1fr 1fr;gap:20px}.win-grid .easy b::after{display:table;margin:6px 0 0}}
 
 .styles{margin-top:72px;padding-top:56px;border-top:1px solid #333}
 .styles h3{font-size:clamp(34px,4vw,52px);margin-bottom:28px;color:var(--white)}
@@ -581,7 +581,7 @@ footer.site a:hover{color:var(--yellow)}
       <div class="r-map">
         <div class="r-toggle" role="group" aria-label="Choose your country">
           <button type="button" data-m="us" aria-pressed="true"><span class="flag" aria-hidden="true">🇺🇸</span><span class="t"><b>United States</b><small>11 stores + online</small></span></button>
-          <button type="button" data-m="ca" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇦</span><span class="t"><b>Canada</b><small>GoBa Sports + Amazon.ca</small></span></button>
+          <button type="button" data-m="ca" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇦</span><span class="t"><b>Canada</b><small>GoBa + Amazon.ca</small></span></button>
         </div>
         <div class="r-map-top">
           <b class="only-us">11 stores<span>.</span> 9 states<span>.</span></b><b class="only-ca">Coast to coast<span>.</span></b>
