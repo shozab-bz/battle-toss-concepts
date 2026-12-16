@@ -201,7 +201,7 @@ footer.site a:hover{color:var(--yellow)}
 @media (max-width:860px){.howwin{padding:64px 0}.win-grid{grid-template-columns:1fr 1fr;gap:20px}.win-grid .easy b::after{display:table;margin:6px 0 0}}
 
 .styles{margin-top:72px;padding-top:56px;border-top:1px solid #333}
-.styles h3{font-size:clamp(34px,4vw,52px);margin-bottom:28px;color:var(--white)}
+.styles h2{margin-bottom:28px;color:var(--white)}
 .style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .style{background:#2a2a2a;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .style img{width:100%;height:auto;aspect-ratio:1122/1000;object-fit:cover;object-position:center 30%;background:#efe6d2}
@@ -211,6 +211,20 @@ footer.site a:hover{color:var(--yellow)}
 .style h4{font:900 26px/1 var(--display);text-transform:uppercase;margin-bottom:8px}
 .style p{font-size:15px;color:#c9c9c9;line-height:1.5}
 @media (max-width:860px){.styles{margin-top:48px;padding-top:40px}.style-grid{grid-template-columns:1fr 1fr;gap:14px}.style div{padding:14px 14px 18px}.style h4{font-size:22px}.style p{font-size:14px}}
+
+.play .wins{grid-column:1/-1;margin-top:8px;border-top:1px solid #333;padding-top:36px}
+.wins h3{font-size:34px;margin-bottom:20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.wins h3 span{font:400 16px var(--body);text-transform:none;color:#bdbdbd}
+.wins .win-grid{grid-template-columns:repeat(4,1fr);gap:16px;max-width:none}
+.wins .win-grid figure{background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:10px 12px 14px;margin:0}
+.wins .win-grid svg{max-height:120px}
+.wins .win-grid figcaption{margin-top:6px}
+.wins .win-grid figcaption b{font-size:16px}
+.wins .win-grid figcaption span{font-size:13px}
+.wins .win-grid .easy{border-color:var(--yellow)}
+@media (max-width:860px){.wins h3{font-size:28px}.wins .win-grid{grid-template-columns:1fr 1fr;gap:10px}.wins .win-grid .easy b::after{display:table;margin:6px 0 0}}
+.howwin .styles{margin-top:0;padding-top:0;border-top:0}
+.howwin .styles h2{color:var(--white);margin-bottom:32px}
 
 /* crew lifestyle */
 .crew{padding:120px 0;background:var(--wood)}
@@ -430,7 +444,7 @@ footer.site a:hover{color:var(--yellow)}
   </div>
 </section>
 
-<section class="play" id="play">
+<section class="play" id="play"><span id="win"></span>
   <div class="wrap">
     <div>
       <h2>Try a round.</h2>
@@ -438,7 +452,7 @@ footer.site a:hover{color:var(--yellow)}
       <ol class="steps">
         <li><b>Pick a color.</b><span>Every player or team gets their own color.</span></li>
         <li><b>Toss into the basket.</b><span>The ball drops into whichever column it lands in.</span></li>
-        <li><b>Get four in a row.</b><span>Horizontal, vertical, diagonal or a 2×2 Four Stack. First to do it wins.</span></li>
+        <li><b>Get four in a row.</b><span>See the four ways to win below. First to do it wins.</span></li>
       </ol>
     </div>
     <div class="board" aria-label="Playable Battle Toss board">
@@ -449,22 +463,23 @@ footer.site a:hover{color:var(--yellow)}
         <button class="reset" id="reset" type="button">New round</button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="howwin" id="win">
-  <div class="wrap">
-    <h2>How to win.</h2>
-    <p class="lede">Get four of your color in a row, any direction, or stack them in a square. More players on the board means more blockers, and a tougher four.</p>
-    <div class="win-grid">
+    <div class="wins">
+      <h3>How to win<span>Land four of your color in any of these shapes.</span></h3>
+      <div class="win-grid" role="list">
       <figure><svg viewBox="0 0 280 200" role="img" aria-hidden="true"><rect x="20" y="60" width="240" height="130" rx="14" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="6"/><line x1="54.3" y1="70" x2="54.3" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="88.6" y1="70" x2="88.6" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="122.9" y1="70" x2="122.9" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="157.1" y1="70" x2="157.1" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="191.4" y1="70" x2="191.4" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="225.7" y1="70" x2="225.7" y2="180" stroke="#8a8a8a" stroke-width="4"/><circle cx="71.4" cy="166.2" r="13" fill="#F8E508"/><circle cx="105.7" cy="166.2" r="13" fill="#F8E508"/><circle cx="140.0" cy="166.2" r="13" fill="#F8E508"/><circle cx="174.3" cy="166.2" r="13" fill="#F8E508"/><circle cx="208.6" cy="166.2" r="13" fill="#CB333B"/><circle cx="105.7" cy="138.8" r="13" fill="#CB333B"/><rect x="51.4" y="146.2" width="142.9" height="40" rx="20" fill="none" stroke="#1DB954" stroke-width="5" transform="rotate(0.0 122.9 166.2)"/></svg><figcaption><b>Horizontal</b><span>Four side by side in one row.</span></figcaption></figure>
       <figure><svg viewBox="0 0 280 200" role="img" aria-hidden="true"><rect x="20" y="60" width="240" height="130" rx="14" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="6"/><line x1="54.3" y1="70" x2="54.3" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="88.6" y1="70" x2="88.6" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="122.9" y1="70" x2="122.9" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="157.1" y1="70" x2="157.1" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="191.4" y1="70" x2="191.4" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="225.7" y1="70" x2="225.7" y2="180" stroke="#8a8a8a" stroke-width="4"/><circle cx="71.4" cy="166.2" r="13" fill="#F8E508"/><circle cx="105.7" cy="138.8" r="13" fill="#F8E508"/><circle cx="140.0" cy="111.2" r="13" fill="#F8E508"/><circle cx="174.3" cy="83.8" r="13" fill="#F8E508"/><circle cx="105.7" cy="166.2" r="13" fill="#CB333B"/><circle cx="140.0" cy="166.2" r="13" fill="#CB333B"/><circle cx="140.0" cy="138.8" r="13" fill="#CB333B"/><circle cx="174.3" cy="166.2" r="13" fill="#F8E508"/><circle cx="174.3" cy="138.8" r="13" fill="#CB333B"/><circle cx="174.3" cy="111.2" r="13" fill="#CB333B"/><rect x="36.9" y="105.0" width="171.9" height="40" rx="20" fill="none" stroke="#1DB954" stroke-width="5" transform="rotate(-38.7 122.9 125.0)"/></svg><figcaption><b>Diagonal</b><span>Four on a slant, either way.</span></figcaption></figure>
       <figure><svg viewBox="0 0 280 200" role="img" aria-hidden="true"><rect x="20" y="60" width="240" height="130" rx="14" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="6"/><line x1="54.3" y1="70" x2="54.3" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="88.6" y1="70" x2="88.6" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="122.9" y1="70" x2="122.9" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="157.1" y1="70" x2="157.1" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="191.4" y1="70" x2="191.4" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="225.7" y1="70" x2="225.7" y2="180" stroke="#8a8a8a" stroke-width="4"/><circle cx="140.0" cy="166.2" r="13" fill="#F8E508"/><circle cx="140.0" cy="138.8" r="13" fill="#F8E508"/><circle cx="140.0" cy="111.2" r="13" fill="#F8E508"/><circle cx="140.0" cy="83.8" r="13" fill="#F8E508"/><circle cx="105.7" cy="166.2" r="13" fill="#CB333B"/><circle cx="174.3" cy="166.2" r="13" fill="#CB333B"/><circle cx="174.3" cy="138.8" r="13" fill="#CB333B"/><rect x="78.8" y="105.0" width="122.5" height="40" rx="20" fill="none" stroke="#1DB954" stroke-width="5" transform="rotate(-90.0 140.0 125.0)"/></svg><figcaption><b>Vertical</b><span>Four stacked up in one column.</span></figcaption></figure>
       <figure class="easy"><svg viewBox="0 0 280 200" role="img" aria-hidden="true"><rect x="20" y="60" width="240" height="130" rx="14" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="6"/><line x1="54.3" y1="70" x2="54.3" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="88.6" y1="70" x2="88.6" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="122.9" y1="70" x2="122.9" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="157.1" y1="70" x2="157.1" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="191.4" y1="70" x2="191.4" y2="180" stroke="#8a8a8a" stroke-width="4"/><line x1="225.7" y1="70" x2="225.7" y2="180" stroke="#8a8a8a" stroke-width="4"/><circle cx="105.7" cy="166.2" r="13" fill="#F8E508"/><circle cx="140.0" cy="166.2" r="13" fill="#F8E508"/><circle cx="105.7" cy="138.8" r="13" fill="#F8E508"/><circle cx="140.0" cy="138.8" r="13" fill="#F8E508"/><circle cx="71.4" cy="166.2" r="13" fill="#CB333B"/><circle cx="174.3" cy="166.2" r="13" fill="#CB333B"/><circle cx="174.3" cy="138.8" r="13" fill="#CB333B"/><rect x="84.7" y="117.8" width="76.3" height="69.5" rx="22" fill="none" stroke="#1DB954" stroke-width="5"/></svg><figcaption><b>Four Stack</b><span>Four in a 2×2 square. The easiest way to win, great for kids and first games.</span></figcaption></figure>
     </div>
+    </div>
+  </div>
+</section>
+
+<section class="howwin" id="styles-sec">
+  <div class="wrap">
 
     <div class="styles" id="styles">
-      <h3>Four ways to play. Find your favorite.</h3>
+      <h2>Four ways to play. Find your favorite.</h2>
       <div class="style-grid">
         <article class="style"><img src="https://battletoss.com/cdn/shop/files/How_to_play_section_1.png?width=600" alt="Two players tossing balls at Battle Toss, one at a time" loading="lazy" width="1122" height="1402"><div><span class="n" aria-hidden="true">1</span><h4>Classic</h4><p>Take turns tossing one ball at a time into the basket. Best two out of three takes the set.</p></div></article>
         <article class="style"><img src="https://battletoss.com/cdn/shop/files/How_to_play_section_2.png?width=600" alt="Two players tossing at the same time in Speed Toss" loading="lazy" width="1122" height="1402"><div><span class="n" aria-hidden="true">2</span><h4>Speed Toss</h4><p>No waiting. Both sides toss non-stop, one ball at a time. Fastest four wins.</p></div></article>
