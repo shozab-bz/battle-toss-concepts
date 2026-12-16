@@ -51,7 +51,9 @@ header.site nav a:hover{color:var(--red)}
 .gallery{position:sticky;top:96px}
 .main-img{background:var(--grey);border-radius:28px;overflow:hidden;aspect-ratio:1}
 .main-img img{width:100%;height:100%;object-fit:contain;padding:28px;transition:opacity .2s}
-.thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
+.main-img img.photo{object-fit:cover;padding:0}
+.thumbs img{object-position:center}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}
 .thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:1;cursor:pointer;padding:0}
 .thumbs button[aria-current="true"]{border-color:var(--black)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -148,6 +150,15 @@ tfoot td:last-child{background:#FAFAFA}
 @media (max-width:700px){th,td{padding:12px 12px;font-size:14px}thead th{font-size:22px}}
 
 /* why */
+.scenes{padding:110px 0 20px}
+.scenes h2{font-size:clamp(44px,6vw,80px);margin-bottom:36px}
+.scene-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.scene-grid figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--grey)}
+.scene-grid .s-wide{grid-row:span 2}
+.scene-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.scene-grid figure:hover img{transform:scale(1.04)}
+.scene-grid figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+@media (max-width:860px){.scenes{padding:72px 0 8px}.scene-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px;gap:10px}.scene-grid .s-wide{grid-column:1/-1;grid-row:auto;height:220px}.scene-grid figcaption{font-size:12px;left:10px;bottom:10px}}
 .why{padding:110px 0}
 .why h2{margin-bottom:48px;max-width:14ch}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
@@ -315,6 +326,19 @@ footer.site a:hover{color:var(--yellow)}
   </div>
 </section>
 
+<section class="scenes" aria-labelledby="scenes-title">
+  <div class="wrap">
+    <h2 id="scenes-title">Made for game day.</h2>
+    <div class="scene-grid">
+      <figure class="s-wide"><img src="assets/lifestyle/garden-board.jpg" alt="Battle Toss in a garden at golden hour" loading="lazy"><figcaption>Backyard ready</figcaption></figure>
+      <figure><img src="assets/lifestyle/kids-faceoff.jpg" alt="Two kids facing off with red and yellow balls" loading="lazy" style="object-position:50% 30%"><figcaption>Red vs. yellow</figcaption></figure>
+      <figure><img src="assets/lifestyle/grandparents.jpg" alt="A grandparent couple smiling with red balls in hand" loading="lazy" style="object-position:50% 25%"><figcaption>Every generation</figcaption></figure>
+      <figure><img src="assets/lifestyle/bag-packed.jpg" alt="The game packed in its carry bag on the lawn" loading="lazy"><figcaption>Packs up in minutes</figcaption></figure>
+      <figure><img src="assets/lifestyle/balls-in-columns.jpg" alt="Balls dropping into the wooden columns" loading="lazy"><figcaption>Every toss counts</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="why">
   <div class="wrap">
     <h2>Why people keep playing.</h2>
@@ -415,19 +439,20 @@ const PRESETS = {
    Once the bag or extra ball packs are added, the kit photo leads, then the picked colors. */
 const GAME_IMAGES = [
   { src:'Battle_Toss_2025-03-29_14.png', alt:'Battle Toss game unit with red and yellow balls' },
-  { src:'241104_BATTLE_TOSS-6.jpg', alt:'Battle Toss game in use' },
-  { src:'Battle_Toss_2025-03-29_7.png', alt:'Close-up of the net basket' },
-  { src:'Battle_Toss_2025-03-29_9.png', alt:'Ball storage box full of red and yellow balls' },
+  { src:'assets/lifestyle/garden-board.jpg', alt:'Battle Toss set up in Ground Mode in a garden at sunset' },
+  { src:'assets/lifestyle/family-toss.jpg', alt:'A boy tossing a ball while his family cheers' },
+  { src:'assets/lifestyle/balls-in-columns.jpg', alt:'Red and yellow balls dropping into the columns' },
   { src:'assets/lifestyle/ground-family-bbq.jpg', alt:'Battle Toss in Ground Mode at a backyard cookout' },
-  { src:'assets/lifestyle/family-toss.jpg', alt:'A family playing Battle Toss in the park' },
+  { src:'assets/lifestyle/grandparents.jpg', alt:'A grandparent couple getting ready to play' },
+  { src:'assets/lifestyle/ball-in-flight.jpg', alt:'A yellow ball flying toward the basket' },
   { src:'image_79_1.png', alt:'Battle Toss in Wall Mode' }
 ];
 const KIT_LEAD = [
   { src:'Cover.png', alt:'Complete kit: game, carry bag and extra ball packs' },
+  { src:'assets/lifestyle/bag-packed.jpg', alt:'The whole game and ball bags packed into the carry bag' },
   { src:'Screenshot_2026-09-09_at_4.07.08_PM.png', alt:'Battle Toss with ball packs in every color' }
 ];
 const BAG_IMAGES = [
-  { src:'Screenshot2026-01-21at6.35.08PM.png', alt:'Carry bag sized to fit the complete game set' },
   { src:'IMG_3102.jpg', alt:'Carrying Battle Toss in the bag' }
 ];
 function galleryFor(){
@@ -460,6 +485,7 @@ const $ = id => document.getElementById(id);
 const thumbs = $('thumbs');
 function showImg(i){
   $('mainImg').src = url(IMAGES[i].src,1200);
+  $('mainImg').classList.toggle('photo', /^assets\/|\.jpe?g$/i.test(IMAGES[i].src) || IMAGES[i].src==='image_79_1.png');
   $('mainImg').alt = IMAGES[i].alt;
   [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current', j===i));
 }
