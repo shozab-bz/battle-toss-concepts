@@ -159,16 +159,6 @@ blockquote footer b{display:block;font-weight:600}
 .stars{color:var(--red);letter-spacing:2px;font-size:18px}
 @media (max-width:860px){.reviews{padding:72px 0}.quotes{grid-template-columns:1fr}}
 
-/* stores */
-.stores{background:var(--wood);padding:120px 0}
-.stores .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
-.stores h2{margin-bottom:24px}
-.store-list{columns:2;column-gap:40px}
-.store-list div{break-inside:avoid;padding:12px 0;border-top:1px solid rgba(0,0,0,.18)}
-.store-list b{display:block;font-weight:600}
-.store-list span{font-size:14px;color:#4a3a22}
-@media (max-width:860px){.stores{padding:72px 0}.stores .wrap{grid-template-columns:1fr;gap:32px}.store-list{columns:1}}
-
 /* faq */
 .faq{padding:120px 0}
 .faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px}
@@ -231,30 +221,113 @@ footer.site a:hover{color:var(--yellow)}
 .styles-head{margin:96px 0 32px}
 @media (max-width:860px){.setup-grid,.carry{grid-template-columns:1fr}.carry div{padding:28px}.styles-head{margin:64px 0 24px}}
 
-/* retailers */
-.stores .wrap{display:block}
-.stores header{text-align:center;max-width:820px;margin:0 auto 56px}
-.stores header p{margin:0 auto}
-.market{margin-bottom:56px}
-.market h3{text-align:center;font-size:36px;margin-bottom:8px}
-.market > p{text-align:center;max-width:64ch;margin:0 auto 24px;color:#4a3a22}
-.retailers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.retailers.two{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}
-.retailer{background:var(--white);border-radius:22px;padding:18px;text-decoration:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;transition:transform .15s}
-.retailer:hover{transform:translateY(-2px)}
-.retailer .logo{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fafafa;font-weight:800;line-height:1}
-.retailer b{font-weight:600}
-.retailer small{color:var(--muted);font-size:13px;margin-top:-8px}
-.retailer.find .logo{background:var(--black);color:var(--white);font-size:34px}
-.l-scheels{font:900 34px/1 Impact,var(--display);color:#D2232A;letter-spacing:.02em}
-.l-fbt{font:800 24px/1 var(--body);color:#111;white-space:nowrap}.l-fbt em{font-style:normal;color:#F47B20}
-.l-amazon{font:700 34px/1 Arial,sans-serif;color:#232F3E;letter-spacing:-.02em}
-.l-goba{font:800 40px/1 var(--body);color:#6DBE45;flex-direction:column}.l-goba small{font:500 11px/1 var(--body);color:#555;letter-spacing:.35em;margin-top:6px}
-.locs{max-width:820px;margin:20px auto 0;border-top:1px solid rgba(0,0,0,.18)}
-.locs summary{font-size:16px}
-.locs .store-list{columns:2;column-gap:40px;padding-bottom:16px}
-.avail{text-align:center;font-size:13px;color:#4a3a22;margin-top:12px}
-@media (max-width:860px){.l-scheels,.l-amazon{font-size:24px}.l-fbt{font-size:16px}.l-goba{font-size:30px}.retailer{padding:12px}.retailers{grid-template-columns:1fr 1fr}.retailers.two{grid-template-columns:1fr 1fr}.locs .store-list{columns:1}}
+/* retail partners: the arena */
+.retail{--board:#0f0f0f;--panel:#181818;--panel2:#202020;--rule:#2e2e2e;--ink:#f4efe6;--dim:#a9a39a;background:var(--board);color:var(--ink);padding:120px 0 110px;overflow-x:clip;position:relative}
+.retail::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 2px),rgba(232,210,172,.035) calc(100%/7 - 2px) calc(100%/7));}
+.retail .wrap{position:relative}
+.r-head{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.r-head h2{font-size:clamp(46px,6.4vw,92px);color:var(--ink)}
+.r-head h2 .ball{width:.18em;height:.18em}
+.r-head p{font-size:18px;color:var(--dim);max-width:46ch;margin-top:22px}
+.r-toggle{display:flex;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px;justify-self:end}
+.r-toggle button{font:600 16px/1 var(--body);color:var(--dim);background:none;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px}
+.r-toggle button small{font-weight:500;font-size:13px;opacity:.8}
+.r-toggle button[aria-pressed="true"]{background:var(--ink);color:#111}
+.r-toggle .flag{font-size:18px}
+
+.r-online{display:grid;gap:16px;margin-bottom:28px}
+.r-online.us{grid-template-columns:repeat(3,1fr)}
+.r-online.ca{grid-template-columns:repeat(2,1fr)}
+.r-shop{position:relative;display:grid;grid-template-rows:1fr auto;background:#fff;border-radius:22px;text-decoration:none;color:#111;overflow:hidden;min-height:170px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.r-shop:hover,.r-shop:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8),0 0 0 3px var(--yellow)}
+.r-shop .lg{display:flex;align-items:center;justify-content:center;padding:26px 34px 10px}
+.r-shop .lg img{max-height:74px;max-width:78%;width:auto;height:auto;object-fit:contain}
+.r-shop .lg img.tall{max-height:96px}
+.r-shop .cta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid #eee;font-weight:600;font-size:15px}
+.r-shop .cta small{font-weight:500;color:#666;font-size:13px}
+.r-shop .cta i{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;flex:none;transition:background .2s}
+.r-shop:hover .cta i{background:var(--red)}
+
+.r-body{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}
+.r-map{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:26px;padding:22px 22px 18px;display:flex;flex-direction:column}
+.r-map-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.r-map-top b{font-family:var(--display);font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
+.r-map-top b span{color:var(--yellow)}
+.r-legend{display:flex;gap:16px;font-size:14px;color:var(--dim)}
+.r-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.r-stage{position:relative;margin-top:auto}
+.r-stage svg{width:100%;height:auto;display:block}
+.m-st{fill:#2a2a2a;stroke:#181818;stroke-width:1.2;transition:fill .3s}
+.m-st.on{fill:#5a4a33}
+.m-st.hot{fill:#8a6f45}
+.m-ca{fill:#232323;stroke:#181818;stroke-width:1;transition:fill .4s}
+.m-mx{fill:#1d1d1d}
+.r-body[data-m="ca"] .m-ca{fill:#5a4a33}
+.r-body[data-m="ca"] .m-st.on{fill:#2a2a2a}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;gap:2px;background:none;border:0;padding:8px;cursor:pointer;border-radius:999px}
+.pin i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),0 0 0 2px #181818;transition:transform .2s}
+.pin i.s{background:var(--red)} .pin i.f{background:var(--yellow)}
+.pin:hover i,.pin:focus-visible i,.pin.on i{transform:scale(1.35)}
+.pin.on::after{content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid var(--yellow);animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(1.6)}}
+.pin .tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:var(--ink);color:#111;font:600 13px/1.2 var(--body);padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin:hover .tip,.pin:focus-visible .tip,.pin.on .tip{opacity:1}
+.r-stage.drop .pin{animation:pindrop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pindrop{from{opacity:0;transform:translate(-50%,-260%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.r-body[data-m="ca"] .pin{opacity:0;pointer-events:none}
+.ca-tag{position:absolute;left:44%;top:12%;transform:translateX(-50%);font-family:var(--display);font-weight:900;font-size:clamp(22px,3vw,40px);text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .4s;pointer-events:none;text-align:center;line-height:1}
+.ca-tag small{display:block;font:500 14px var(--body);text-transform:none;color:var(--dim);margin-top:6px}
+.r-body[data-m="ca"] .ca-tag{opacity:1}
+
+.r-list{background:var(--panel);border:1px solid var(--rule);border-radius:26px;display:flex;flex-direction:column;min-height:0}
+.r-list-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--rule)}
+.r-list-head b{font-weight:600}
+.r-list-head button{font:500 14px var(--body);color:var(--dim);background:none;border:0;cursor:pointer;text-decoration:underline;min-height:44px}
+.r-stores{list-style:none;overflow:auto;max-height:560px;padding:8px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.r-store{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 14px;border-radius:16px;transition:background .2s}
+.r-store + .r-store{border-top:1px solid var(--rule)}
+.r-store.on,.r-store:hover{background:var(--panel2)}
+.r-store.on + .r-store,.r-store:hover + .r-store{border-top-color:transparent}
+.r-store .st{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--body);color:#111}
+.r-store .st.s{background:var(--red);color:#fff}.r-store .st.f{background:var(--yellow)}
+.r-store h3{font:600 17px/1.3 var(--body);text-transform:none;letter-spacing:0}
+.r-store h3 small{display:block;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.r-store address{font-style:normal;color:var(--dim);font-size:15px;line-height:1.45}
+.r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.r-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--body);text-decoration:none;border-radius:999px;padding:12px 16px;min-height:44px;border:1.5px solid #3a3a3a;color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.r-btn.map{background:var(--yellow);border-color:var(--yellow);color:#111}
+.r-btn.map:hover{background:#fff;border-color:#fff}
+.r-btn:not(.map):hover{border-color:var(--ink)}
+.r-btn svg{width:16px;height:16px;flex:none}
+
+.r-ca{display:none;padding:28px;flex-direction:column;gap:18px}
+.r-body[data-m="ca"] .r-ca{display:flex}
+.r-body[data-m="ca"] .r-us{display:none}
+.r-ca .goba{background:#fff;border-radius:18px;padding:26px;display:flex;justify-content:center}
+.r-ca .goba img{max-height:110px;width:auto}
+.r-ca h3{font-family:var(--display);font-size:40px}
+.r-ca p{color:var(--dim);font-size:17px}
+.r-ca .r-actions{margin-top:4px}
+
+.r-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:15px}
+.r-foot a{color:var(--ink);font-weight:600}
+.r-online[hidden]{display:none}
+.r-store[hidden]{display:none}
+.r-stage.ready:not(.drop) .pin{opacity:0}
+
+@media (max-width:960px){
+  .retail{padding:72px 0}
+  .r-head{grid-template-columns:1fr;gap:22px;margin-bottom:28px}
+  .r-toggle{justify-self:stretch}.r-toggle button{flex:1;justify-content:center;padding:12px 10px}
+  .r-online.us{grid-template-columns:1fr 1fr}.r-online.us .r-shop:first-child{grid-column:1/-1}
+  .r-shop{min-height:130px}.r-shop .lg{padding:18px 18px 6px}.r-shop .lg img{max-height:52px}.r-shop .lg img.tall{max-height:70px}
+  .r-shop .cta{padding:12px 14px;font-size:14px}.r-shop .cta small{display:none}
+  .r-body{grid-template-columns:1fr}
+  .r-map{padding:16px}.r-map-top{flex-direction:column;gap:8px}.r-map-top b{font-size:28px}
+  .r-stores{max-height:none}
+  .pin{padding:6px}.pin i{width:12px;height:12px}
+}
+@media (prefers-reduced-motion:reduce){.r-stage.drop .pin{animation:none}.pin.on::after{animation:none}.r-shop{transition:none}}
 
 .concept{background:var(--yellow);color:var(--black);font-size:13px;text-align:center;padding:7px 16px}
 .concept b{font-weight:600}
@@ -436,46 +509,56 @@ footer.site a:hover{color:var(--yellow)}
   </div>
 </section>
 
-<section class="stores" id="stores">
+<section class="retail" id="stores" aria-labelledby="retail-title">
   <div class="wrap">
-    <header>
-      <h2>Your next battle is closer than you think.</h2>
-      <p class="lede">From the United States to Canada, the battle is spreading! Shop Battle Toss online or at participating retail locations. Your next game day starts here.</p>
-    </header>
-
-    <div class="market">
-      <h3>🇺🇸 United States</h3>
-      <div class="retailers">
-        <a class="retailer" href="https://www.scheels.com/search?q=battle%20toss" target="_blank" rel="noopener"><span class="logo l-scheels">SCHEELS</span><b>Shop SCHEELS</b></a>
-        <a class="retailer" href="https://www.fatbraintoys.com/search?q=battle%20toss" target="_blank" rel="noopener"><span class="logo l-fbt">Fat Brain&nbsp;<em>Toys</em></span><b>Shop Fat Brain Toys</b></a>
-        <a class="retailer" href="https://www.amazon.com/s?k=battle+toss" target="_blank" rel="noopener"><span class="logo l-amazon">amazon</span><b>Shop Amazon</b></a>
-        <a class="retailer find" href="#locations" onclick="document.getElementById('locations').open=true"><span class="logo" aria-hidden="true">📍</span><b>Find a store near you</b></a>
+    <div class="r-head">
+      <div>
+        <h2 id="retail-title">Your next battle is closer than you think<i class="ball y" aria-hidden="true"></i></h2>
+        <p>From the United States to Canada, the battle is spreading. Shop Battle Toss online or walk into a participating store. Your next game day starts here.</p>
       </div>
-      <details class="locs" id="locations"><summary>SCHEELS and Fat Brain Toys locations</summary>
-      <div class="store-list">
-      <div><b>Scheels, Colorado Springs</b><span>Colorado</span></div>
-      <div><b>Scheels, Meridian / Boise</b><span>Idaho</span></div>
-      <div><b>Scheels, Overland Park</b><span>Kansas</span></div>
-      <div><b>Fat Brain Toys, Overland Park</b><span>Kansas</span></div>
-      <div><b>Scheels, Eden Prairie</b><span>Minnesota</span></div>
-      <div><b>Scheels, Fargo</b><span>North Dakota</span></div>
-      <div><b>Fat Brain Toys, Omaha</b><span>Nebraska</span></div>
-      <div><b>Scheels, Sioux Falls</b><span>South Dakota</span></div>
-      <div><b>Scheels, Cedar Park</b><span>Texas</span></div>
-      <div><b>Scheels, The Colony</b><span>Texas</span></div>
-      <div><b>Scheels, Sandy</b><span>Utah</span></div>
-      </details>
-      <p class="avail">Availability may vary by location.</p>
-    </div>
-
-    <div class="market">
-      <h3>🇨🇦 Canada</h3>
-      <p><b>Canada, game on!</b> The battle has crossed the border. Through our Canadian distribution partner, GoBa Sports, Battle Toss is bringing friendly competition and unforgettable game days to communities across Canada.</p>
-      <div class="retailers two">
-        <a class="retailer" href="https://gobasports.com" target="_blank" rel="noopener"><span class="logo l-goba">goba<small>SPORTS GROUP</small></span><b>GoBa Sports</b><small>Official Canadian distribution partner</small><b>Explore Canadian retailers</b></a>
-        <a class="retailer" href="https://www.amazon.ca/s?k=battle+toss" target="_blank" rel="noopener"><span class="logo l-amazon">amazon.ca</span><b>Shop Amazon Canada</b><small>Available through GoBa Sports</small></a>
+      <div class="r-toggle" role="group" aria-label="Choose your country">
+        <button type="button" data-m="us" aria-pressed="true"><span class="flag" aria-hidden="true">🇺🇸</span>United States <small>11 stores</small></button>
+        <button type="button" data-m="ca" aria-pressed="false"><span class="flag" aria-hidden="true">🇨🇦</span>Canada</button>
       </div>
     </div>
+
+    <div class="r-online us" data-for="us">
+      <a class="r-shop" href="https://www.scheels.com/search?q=battle%20toss" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="assets/retailers/scheels.png" alt="SCHEELS"></span><span class="cta"><span>Shop SCHEELS <small>Online and in 10 stores</small></span><i aria-hidden="true">→</i></span></a>
+      <a class="r-shop" href="https://www.fatbraintoys.com/search?q=battle%20toss" target="_blank" rel="noopener noreferrer"><span class="lg"><img class="tall" src="assets/retailers/fatbrain.png" alt="Fat Brain Toys"></span><span class="cta"><span>Shop Fat Brain Toys <small>Online and in 2 stores</small></span><i aria-hidden="true">→</i></span></a>
+      <a class="r-shop" href="https://www.amazon.com/s?k=battle+toss" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="assets/retailers/amazon.png" alt="Amazon"></span><span class="cta"><span>Shop Amazon <small>Ships across the US</small></span><i aria-hidden="true">→</i></span></a>
+    </div>
+    <div class="r-online ca" data-for="ca" hidden>
+      <a class="r-shop" href="https://gobasports.com" target="_blank" rel="noopener noreferrer"><span class="lg"><img class="tall" src="assets/retailers/goba.png" alt="GoBa Sports Group"></span><span class="cta"><span>Explore Canadian retailers <small>Official Canadian distribution partner</small></span><i aria-hidden="true">→</i></span></a>
+      <a class="r-shop" href="https://www.amazon.ca/s?k=battle+toss" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="assets/retailers/amazonca.png" alt="Amazon.ca"></span><span class="cta"><span>Shop Amazon Canada <small>Available through GoBa Sports</small></span><i aria-hidden="true">→</i></span></a>
+    </div>
+
+    <div class="r-body" data-m="us">
+      <div class="r-map">
+        <div class="r-map-top">
+          <b class="r-us">11 stores<span>.</span> 8 states<span>.</span></b><b class="r-ca">Coast to coast<span>.</span></b>
+          <div class="r-legend r-us"><span><i style="background:var(--red)"></i>SCHEELS</span><span><i style="background:var(--yellow)"></i>Fat Brain Toys</span></div>
+        </div>
+        <div class="r-stage" role="group" aria-label="Map of stores that carry Battle Toss">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg"><path class="m-ca" d="M95,-4L105,-1L96,13L89,6ZM98,15L96,36L89,13ZM130,77L148,89L159,113L159,130L143,117L118,71ZM133,-25L123,-43L116,-89L110,-114L95,-107L86,-113L79,-135L66,-146L152,-316L163,-307L175,-287L185,-292L204,-287L228,-294L233,-289L214,-285L219,-281L249,-289L259,-265L270,-279L266,-265L279,-270L293,-262L311,-244L329,-239L339,-225L326,-217L339,-210L361,-208L368,-212L379,-202L384,-183L389,-186L386,-210L403,-219L380,-217L384,-223L401,-228L415,-208L420,-209L435,-199L455,-199L463,-203L458,-213L479,-211L477,-195L497,-220L490,-225L492,-237L478,-245L474,-255L475,-276L487,-292L499,-277L508,-250L502,-242L520,-240L515,-235L524,-213L531,-236L540,-227L541,-205L550,-193L555,-201L560,-228L557,-251L580,-250L590,-241L592,-231L583,-225L597,-206L597,-199L576,-176L565,-182L557,-181L563,-171L554,-156L532,-166L540,-154L557,-153L550,-132L532,-126L532,-119L518,-119L528,-113L500,-70L495,-44L496,-24L510,-22L520,6L518,13L534,6L557,11L573,25L601,35L627,34L636,58L638,73L672,101L682,78L660,36L676,23L685,4L680,-20L672,-30L656,-40L662,-68L650,-81L653,-96L645,-110L650,-116L676,-115L682,-122L695,-117L710,-103L729,-106L732,-85L741,-66L752,-68L764,-61L776,-84L776,-109L819,-75L817,-66L831,-62L837,-44L850,-45L852,-32L859,-40L888,-38L869,-14L869,-2L883,-28L908,-27L924,-6L917,12L903,22L894,47L824,76L820,94L805,109L789,153L772,169L757,196L736,226L712,232L712,245L684,263L671,275L661,272L669,241L658,211L630,195L625,187L579,168L569,174L542,175L523,167L497,161L335,138L171,121L154,97L153,87L138,82L140,72L128,66L131,35L128,18L121,23L116,12L119,-1L135,-16ZM402,-457L404,-449L384,-453L400,-460ZM397,-443L397,-428L386,-425L381,-431L382,-440ZM367,-429L359,-411L353,-405L352,-417L339,-409L334,-398L321,-404L328,-414L347,-432ZM403,-391L404,-384L414,-390L419,-382L415,-368L407,-363L397,-367L377,-356L369,-355L361,-363L384,-373L354,-372L345,-379L355,-399L362,-406L378,-398L385,-381L397,-378L392,-399L404,-407ZM352,-316L362,-323L381,-313L383,-320L391,-308L392,-291L399,-293L395,-321L397,-327L411,-317L418,-284L417,-275L441,-249L441,-242L423,-243L425,-232L433,-236L426,-224L409,-227L398,-239L391,-230L360,-224L346,-226L344,-241L324,-250L323,-265L342,-266L364,-262L350,-273L322,-277L318,-286L340,-294L325,-294L318,-302L325,-318L335,-327L354,-334ZM325,-357L342,-355L349,-336L323,-324L312,-316L305,-301L288,-296L283,-311L273,-321L287,-343L298,-356L296,-371L316,-370ZM570,-594L582,-595L577,-585L588,-597L605,-589L608,-577L595,-558L591,-546L600,-556L603,-551L595,-530L591,-501L581,-499L583,-492L566,-488L581,-479L573,-476L584,-471L575,-463L582,-460L581,-451L570,-446L570,-431L557,-426L574,-422L576,-412L564,-400L556,-407L538,-399L512,-400L512,-409L526,-419L517,-432L523,-437L532,-427L532,-449L519,-444L521,-460L528,-464L539,-462L526,-483L519,-489L518,-502L530,-501L546,-489L534,-503L558,-525L550,-531L541,-515L527,-510L504,-514L499,-524L504,-536L490,-537L502,-550L516,-551L510,-555L516,-564L541,-550L528,-560L529,-575L538,-575L532,-581L558,-593ZM477,-431L487,-431L488,-423L475,-423ZM491,-363L484,-354L472,-363L478,-375L485,-376ZM451,-337L456,-332L466,-336L470,-330L461,-315L473,-308L473,-289L455,-278L446,-296L432,-311L449,-314L441,-325ZM575,-157L577,-161L601,-148L606,-139L619,-134L614,-126L590,-134L583,-118L576,-114L571,-124L559,-121L566,-133L565,-164ZM465,-397L467,-372L465,-365L450,-362L447,-370L454,-378L436,-375L441,-397L451,-385L447,-398L459,-403ZM436,-471L440,-460L445,-465L455,-451L457,-432L433,-451L427,-472ZM490,-522L497,-507L511,-502L516,-481L524,-483L527,-472L517,-457L512,-443L496,-443L483,-462L496,-473L489,-475L478,-470L469,-493L472,-509L484,-524ZM484,-409L499,-404L514,-393L509,-389L518,-375L535,-379L547,-388L569,-387L578,-372L574,-363L524,-353L501,-358L498,-383L492,-395L479,-393L470,-404L476,-412ZM473,-450L480,-445L479,-436L469,-431L462,-447L462,-457ZM494,-343L513,-337L503,-311L489,-310L491,-294L483,-293L479,-331L482,-338ZM468,-240L476,-234L481,-221L476,-215L452,-225L461,-243ZM914,124L920,114L928,117L914,131ZM848,164L837,158L828,135L810,134L806,165L796,185L757,196L769,184L771,173L797,146L808,119L834,92L849,86L860,97L852,108L860,111L857,124L872,135L900,136L904,129L919,134L892,161L874,186L865,174L880,150L877,141L862,158ZM932,3L931,34L944,29L942,40L959,31L971,32L972,46L981,37L980,55L995,52L998,69L976,56L971,64L958,66L948,76L924,87L919,81L921,14ZM545,-275L555,-280L557,-291L547,-298L549,-329L563,-340L571,-339L582,-321L578,-310L582,-302L586,-313L597,-315L605,-325L617,-322L627,-306L647,-308L655,-301L656,-288L663,-298L676,-294L690,-281L682,-275L697,-270L692,-255L707,-254L709,-245L718,-253L737,-233L749,-242L757,-237L754,-214L749,-211L752,-197L743,-198L715,-219L712,-201L727,-189L734,-189L750,-177L757,-163L756,-150L744,-155L717,-158L752,-139L752,-132L724,-133L718,-138L701,-139L675,-160L664,-160L648,-150L638,-150L633,-161L637,-172L651,-173L668,-181L657,-192L669,-219L654,-239L639,-249L628,-240L630,-254L615,-262L611,-270L600,-276L602,-260L588,-262L581,-255L538,-258L525,-274L541,-274L521,-284L519,-304L522,-319L530,-335L548,-337L540,-314L547,-293L555,-284ZM883,75L862,77L849,74L868,69ZM879,128L898,120L893,131ZM607,-115L601,-99L592,-103L595,-112ZM631,-109L633,-94L626,-102ZM636,-234L645,-219L631,-209L629,-230ZM583,-342L599,-342L608,-328L588,-322L576,-334L575,-343ZM655,74L640,71L649,67ZM663,8L663,8L663,8ZM661,6L652,14L657,1ZM651,9L651,9L651,9ZM509,-419L509,-419L509,-419ZM427,-416L427,-416L427,-416ZM460,-489L460,-489L460,-489ZM415,-315L405,-329L415,-335L420,-331ZM438,-387L432,-381L426,-392L437,-393ZM429,-401L429,-401L429,-401ZM342,-389L336,-392L348,-401ZM378,-437L378,-437L378,-437ZM115,-4L115,-4L115,-4ZM97,40L97,40L97,40ZM118,8L118,8L118,8ZM117,23L117,23L117,23ZM120,-7L126,-10L120,-7ZM130,32L130,32L130,32ZM136,104L136,104L136,104ZM158,107L158,107L158,107ZM131,97L131,97L131,97ZM150,94L150,94L150,94ZM123,38L123,38L123,38ZM127,60L127,60L127,60ZM128,42L128,42L128,42ZM122,29L122,29L122,29ZM124,27L124,27L124,27ZM163,123L163,123L163,123ZM943,150L943,150L943,150ZM918,131L918,131L918,131ZM895,105L895,105L895,105ZM861,107L861,107L861,107ZM861,106L861,106L861,106ZM863,176L863,176L863,176ZM855,171L855,171L855,171ZM768,184L768,184L768,184ZM766,182L766,182L766,182ZM792,151L792,151L792,151ZM938,17L938,17L938,17ZM957,30L957,30L957,30ZM930,-3L930,-3L930,-3ZM961,25L961,25L961,25ZM979,63L979,63L979,63ZM759,-149L759,-149L759,-149ZM745,-95L745,-95L745,-95ZM712,-132L712,-132L712,-132ZM768,-127L768,-127L768,-127ZM762,-136L762,-136L762,-136ZM743,-71L743,-71L743,-71ZM778,-110L778,-110L778,-110ZM841,-47L841,-47L841,-47ZM823,-70L823,-70L823,-70ZM686,-275L686,-275L686,-275ZM743,-241L743,-241L743,-241ZM575,-396L575,-396L575,-396ZM650,-1L650,-1L650,-1ZM649,-15L649,-15L649,-15ZM654,0L654,0L654,0ZM662,62L662,62L662,62ZM673,86L673,86L673,86ZM164,121L164,121L164,121ZM152,96L152,96L152,96ZM655,-227L655,-227L655,-227ZM641,-132L641,-132L641,-132ZM484,-380L484,-380L484,-380ZM635,-54L635,-54L635,-54ZM637,-57L637,-57L637,-57ZM472,-314L472,-314L472,-314ZM468,-350L468,-350L468,-350ZM462,-335L462,-335L462,-335ZM522,-238L522,-238L522,-238ZM521,-234L521,-234L521,-234ZM679,-124L679,-124L679,-124ZM642,-236L642,-236L642,-236ZM647,-78L647,-78L647,-78ZM612,-225L612,-225L612,-225ZM652,-133L652,-133L652,-133ZM601,-258L601,-258L601,-258ZM612,-258L612,-258L612,-258ZM641,-143L641,-143L641,-143ZM586,-180L586,-180L586,-180ZM607,-238L607,-238L607,-238ZM622,-248L622,-248L622,-248ZM545,-256L545,-256L545,-256ZM583,-169L583,-169L583,-169ZM554,-205L554,-205L554,-205ZM576,-163L576,-163L576,-163ZM509,-82L509,-82L509,-82ZM445,-400L445,-400L445,-400ZM437,-441L437,-441L437,-441ZM443,-429L443,-429L443,-429ZM511,-401L511,-401L511,-401ZM475,-374L475,-374L475,-374ZM480,-350L480,-350L480,-350ZM327,-397L327,-397L327,-397ZM375,-412L375,-412L375,-412ZM426,-364L426,-364L426,-364ZM446,-223L446,-223L446,-223ZM448,-227L448,-227L448,-227ZM447,-259L447,-259L447,-259ZM482,-239L482,-239L482,-239ZM439,-236L439,-236L439,-236ZM434,-218L434,-218L434,-218ZM412,-216L412,-216L412,-216ZM384,-197L384,-197L384,-197ZM375,-210L375,-210L375,-210ZM382,-189L382,-189L382,-189ZM374,-211L374,-211L374,-211ZM165,-308L165,-308L165,-308Z"/><path class="m-mx" d="M175,427L211,431L209,434L263,464L306,470L307,462L334,465L355,487L361,505L380,519L396,504L407,505L421,519L439,547L445,567L478,576L469,605L466,638L479,676L503,710L526,721L572,708L593,694L597,663L635,648L658,649L647,684L647,710L638,707L624,721L591,724L584,735L603,756L579,758L572,788L539,761L521,755L491,770L411,740L394,725L365,716L340,696L328,674L338,654L330,632L296,584L278,572L280,559L262,538L239,503L230,469L232,462L206,444L205,479L226,512L227,523L242,546L252,583L270,610L260,620L254,606L229,579L228,553L218,538L210,541L190,516L204,516L207,505L187,480L185,460ZM658,670L658,670L658,670ZM316,650L316,650L316,650ZM232,695L232,695L232,695ZM254,580L254,580L254,580ZM224,500L224,500L224,500ZM189,512L189,512L189,512ZM239,503L239,503L239,503ZM144,486L144,486L144,486ZM660,652L660,652L660,652ZM577,708L577,708L577,708ZM265,597L265,597L265,597ZM209,449L209,449L209,449ZM248,560L248,560L248,560ZM234,588L234,588L234,588ZM228,584L228,584L228,584Z"/><path class="m-st" d="M614,491L614,491L614,491ZM607,405L645,401L657,437L663,448L660,450L660,456L662,461L662,467L664,470L624,476L624,478L628,481L629,485L627,488L623,489L619,482L617,489L613,488L609,461L609,407Z"/><path class="m-st" d="M212,430L215,430L216,426L213,424L214,418L218,414L220,407L225,405L223,401L220,390L222,371L228,371L230,374L233,371L235,357L306,367L293,468L262,464L209,434Z"/><path class="m-st on" data-st="CO" d="M314,296L382,302L409,304L408,322L406,376L392,375L337,371L306,367Z"/><path class="m-st" d="M750,569L750,569L750,569ZM749,571L749,571L749,571ZM745,573L745,573L745,573ZM734,578L739,572L743,574ZM730,579L730,579L730,579ZM728,579L728,579L728,579ZM719,541L719,541L719,541ZM715,580L715,580L715,580ZM672,491L672,491L672,491ZM664,470L667,475L708,471L711,474L711,466L719,467L725,482L733,494L740,502L742,511L753,528L756,536L757,552L755,552L754,562L744,566L739,556L731,554L727,545L720,540L710,528L714,521L709,518L711,521L707,521L705,515L708,510L706,502L703,498L700,498L693,493L688,487L682,484L678,485L677,489L674,489L667,496L662,495L661,491L652,486L640,485L627,488L629,485L628,481L624,478L624,476Z"/><path class="m-st" d="M645,401L664,398L681,395L679,401L686,404L693,412L704,419L707,424L711,426L714,433L716,433L720,441L724,441L721,448L720,457L719,459L719,467L711,466L711,474L708,471L667,475L664,470L662,467L662,461L660,456L660,450L663,448L657,437Z"/><path class="m-st" d="M603,284L607,286L612,282L639,279L639,280L646,326L647,331L638,334L639,337L634,343L633,347L628,347L625,350L621,349L617,354L610,351L604,355L603,353L610,337L607,330L608,326Z"/><path class="m-st on" data-st="KS" d="M408,322L500,323L506,326L503,331L507,336L511,338L512,376L432,376L406,376Z"/><path class="m-st" d="M839,186L839,186L839,186ZM837,187L837,187L837,187ZM836,184L836,184L836,184ZM833,187L833,187L833,187ZM834,194L834,194L834,194ZM832,190L832,190L832,190ZM831,188L831,188L831,188ZM816,215L811,211L810,207L799,178L803,178L803,173L806,165L804,157L805,150L810,134L812,134L815,137L822,132L829,135L837,159L841,158L843,164L848,165L852,170L848,173L847,179L844,178L842,183L836,186L837,190L832,186L832,183L830,194L822,200L818,205Z"/><path class="m-st" d="M831,243L831,243L831,243ZM823,245L826,242L828,243ZM785,230L796,227L810,223L816,219L819,221L816,227L822,231L825,236L829,236L832,234L833,235L825,241L824,238L819,243L817,241L816,240L813,235L808,237L786,243Z"/><path class="m-st on" data-st="MN" d="M473,161L497,161L497,154L501,155L504,165L513,167L514,169L519,166L524,166L530,169L531,173L533,171L539,173L541,176L545,175L549,171L551,174L559,173L562,175L565,175L561,178L554,181L548,187L544,192L536,199L538,200L534,201L535,212L530,215L528,221L531,224L530,226L530,236L533,239L542,243L542,245L548,248L550,251L552,257L484,260L483,228L478,222L481,216L481,209L478,203L477,186L474,177L474,167Z"/><path class="m-st" d="M770,292L770,291L771,288L779,280L773,276L770,272L769,267L773,259L785,262L785,268L785,269L783,272L787,273L789,284L787,291L781,302L781,298L771,295L770,292Z"/><path class="m-st" d="M784,356L784,356L784,356ZM783,373L783,373L783,373ZM697,363L717,360L779,346L777,348L779,352L770,360L782,356L784,363L780,369L767,368L776,371L773,378L777,374L780,376L778,383L775,381L770,383L764,389L761,395L760,400L752,402L732,389L715,392L711,387L693,389L681,395L664,398L664,394L667,392L670,386L674,386L681,381L685,375L686,376L691,372L693,372Z"/><path class="m-st on" data-st="ND" d="M391,159L473,161L474,167L474,177L477,186L478,203L481,209L481,216L388,214Z"/><path class="m-st" d="M392,375L406,376L432,376L512,376L512,385L516,405L516,436L510,434L505,431L496,433L491,433L489,436L480,431L476,435L475,432L472,434L468,431L464,431L458,428L456,430L445,425L438,423L434,420L435,386L391,384Z"/><path class="m-st" d="M695,265L704,258L705,263L762,250L766,252L767,256L773,259L769,267L770,272L773,276L779,280L771,288L766,291L717,302L703,305L700,289Z"/><path class="m-st on" data-st="SD" d="M386,231L388,214L481,216L478,222L483,228L484,260L482,275L484,278L481,275L473,272L465,272L463,274L457,269L384,267Z"/><path class="m-st on" data-st="TX" d="M391,384L435,386L434,420L438,423L445,425L456,430L458,428L464,431L468,431L472,434L475,432L476,435L480,431L489,436L491,433L496,433L505,431L510,434L516,436L523,437L523,437L523,447L524,465L527,472L532,480L532,486L530,495L531,500L528,505L529,507L524,508L514,513L515,506L511,508L513,515L515,514L505,523L492,530L480,541L481,537L488,533L483,532L483,535L476,538L479,538L477,542L472,541L475,545L473,552L472,561L473,567L478,577L474,579L467,575L460,575L456,572L445,568L443,560L440,557L439,548L433,543L432,539L427,534L421,519L409,506L400,505L396,503L390,506L386,515L382,519L366,511L361,506L359,500L359,495L355,486L349,483L341,473L337,471L333,464L332,460L386,465L388,430L391,384Z"/><path class="m-st" d="M386,231L384,267L382,302L314,296L288,293L290,275L297,231L298,222Z"/><path class="m-st" d="M786,243L808,237L810,249L797,254L789,262L789,256Z"/><path class="m-st" d="M494,312L510,312L549,309L553,313L553,319L555,325L564,333L565,338L573,339L570,348L571,351L583,359L585,364L584,366L588,371L590,371L590,377L587,380L586,380L585,380L586,384L583,389L574,390L578,385L576,381L512,385L512,376L511,338L507,336L503,331L506,326L500,323L496,317Z"/><path class="m-st" d="M678,333L682,332L683,326L684,321L687,323L688,318L691,313L694,313L698,306L700,295L698,290L700,289L703,305L717,302L718,311L727,302L731,303L734,299L739,300L742,304L741,308L733,303L733,309L729,317L726,316L724,325L718,323L719,325L713,340L713,343L701,351L699,349L695,352L691,350L690,347L685,346L679,338Z"/><path class="m-st" d="M553,313L554,309L557,308L559,300L556,297L557,294L566,290L568,286L568,281L565,279L561,274L598,271L598,274L603,284L608,326L607,330L610,337L603,353L604,355L604,361L599,363L600,368L593,366L590,371L588,371L584,366L585,364L583,359L571,351L570,348L573,339L565,338L564,333L555,325L553,319Z"/><path class="m-st" d="M306,367L337,371L392,375L391,384L391,384L388,430L386,465L332,460L333,464L307,462L306,470L293,468Z"/><path class="m-st" d="M512,385L576,381L578,385L574,390L583,389L584,391L580,395L582,396L578,400L580,405L576,408L574,412L573,419L571,420L569,425L566,427L568,430L565,435L567,436L566,445L523,447L523,437L523,437L516,436L516,405Z"/><path class="m-st" d="M157,405L157,405L157,405ZM155,413L155,413L155,413ZM150,403L150,403L150,403ZM147,393L147,393L147,393ZM142,405L142,405L142,405ZM140,390L140,390L140,390ZM135,390L135,390L135,390ZM133,389L133,389L133,389ZM119,237L133,241L173,252L173,252L160,304L184,338L201,363L220,390L223,401L225,405L220,407L218,414L214,418L213,424L216,426L215,430L212,430L175,427L174,424L174,416L173,411L164,402L161,401L160,396L156,395L151,391L147,386L134,382L132,379L135,369L128,358L122,341L126,336L119,327L121,316L125,324L123,314L121,316L115,311L117,307L110,291L113,276L108,267L109,263L114,257L118,248Z"/><path class="m-st" d="M770,292L770,292L770,292ZM766,291L771,288L770,291L770,295L774,301L780,305L782,310L773,313Z"/><path class="m-st" d="M752,309L753,311L752,309Z"/><path class="m-st" d="M484,260L552,257L554,261L553,264L555,271L560,272L561,274L565,279L568,281L568,286L566,290L557,294L556,297L559,300L557,308L554,309L553,313L549,309L510,312L494,312L491,297L489,295L489,291L486,286L484,278L482,275Z"/><path class="m-st" d="M590,371L593,366L600,368L599,363L604,361L604,355L610,351L617,354L621,349L625,350L628,347L633,347L634,343L639,337L638,334L647,331L646,326L651,325L655,330L663,332L668,332L673,328L678,333L679,338L685,346L690,347L685,353L681,356L676,364L669,368L643,371L627,373L609,375L606,375L606,378L587,380L590,377ZM586,380L585,380L586,380Z"/><path class="m-st" d="M771,322L770,323L771,322ZM769,320L769,320L769,320ZM762,309L762,309L762,309ZM717,302L766,291L773,313L782,310L781,318L776,321L773,323L772,317L767,318L764,314L768,312L762,308L763,299L760,302L761,314L764,320L759,320L755,317L753,319L753,314L753,311L752,309L745,307L742,304L739,300L734,299L731,303L727,302L718,311Z"/><path class="m-st" d="M630,206L630,206L630,206ZM621,208L621,208L621,208ZM620,208L620,208L620,208ZM619,212L619,212L619,212ZM618,210L618,210L618,210ZM616,215L616,215L616,215ZM615,221L615,221L615,221ZM614,223L614,223L614,223ZM606,213L606,213L606,213ZM612,282L615,280L618,269L617,259L612,248L613,246L611,241L614,235L613,229L615,226L618,224L620,219L621,227L624,224L623,217L628,214L625,212L629,207L637,209L639,211L646,212L650,218L648,220L651,223L651,230L649,236L646,237L645,242L649,244L653,236L657,234L661,237L665,248L667,252L667,259L663,259L661,265L660,271L657,277L639,280L639,279ZM570,176L576,171L576,173L571,177ZM557,201L565,196L569,195L583,183L589,183L583,187L581,192L581,196L584,192L591,193L595,198L605,198L610,194L618,192L624,190L624,195L630,196L634,193L637,200L640,202L643,200L644,203L637,203L634,204L630,202L628,206L626,204L619,203L618,206L611,206L609,210L605,213L607,209L601,210L595,224L592,220L592,220L592,214L587,212L587,210L579,209L575,207L561,205L558,202L558,202Z"/><path class="m-st" d="M612,491L612,491L612,491ZM608,491L608,491L608,491ZM604,492L604,492L604,492ZM602,492L602,492L602,492ZM566,445L567,436L565,435L568,430L566,427L569,425L571,420L573,419L574,412L576,408L607,405L609,407L609,461L613,488L605,489L596,493L590,485L591,479L562,481L563,472L571,456L568,454L568,447Z"/><path class="m-st" d="M250,140L391,159L388,214L386,231L298,222L297,231L293,225L291,229L281,227L280,229L272,227L271,221L267,219L268,216L265,210L265,205L263,203L258,207L256,204L256,201L262,186L255,180L252,173L248,169L249,164L246,158Z"/><path class="m-st" d="M796,184L796,180L799,178L810,207L811,211L816,215L816,219L810,223L796,227L792,212L794,202L793,198L798,193L796,189Z"/><path class="m-st" d="M808,251L808,251L808,251ZM808,254L808,254L808,254ZM806,253L806,253L806,253ZM785,269L783,272L785,269ZM741,221L741,221L741,221ZM740,220L740,220L740,220ZM704,258L711,252L714,247L709,239L716,235L726,234L729,235L736,233L742,227L744,226L744,219L740,218L740,215L745,210L750,200L755,196L773,191L775,198L777,201L777,208L782,216L785,230L786,243L789,256L789,262L791,262L802,258L805,254L809,256L796,266L787,270L785,268L785,262L773,259L767,256L766,252L762,250L705,263Z"/><path class="m-st" d="M667,277L667,277L667,277ZM665,277L665,277L665,277ZM639,280L657,277L665,279L666,278L671,281L677,277L681,277L689,269L695,265L700,289L698,290L700,295L698,306L694,313L691,313L688,318L687,323L684,321L683,326L682,332L678,333L673,328L668,332L663,332L655,330L651,325L646,326Z"/><path class="m-st" d="M149,166L154,169L156,174L155,179L161,183L171,182L174,185L183,185L187,186L190,185L201,186L203,185L228,191L232,199L225,208L223,212L219,217L218,220L222,223L219,229L212,261L173,252L173,252L173,252L133,241L119,237L118,235L120,227L119,222L128,209L138,184L141,175L142,170L144,167Z"/><path class="m-st" d="M583,389L586,384L585,380L586,380L587,380L606,378L606,375L609,375L627,373L643,371L669,368L697,363L693,372L691,372L686,376L685,375L681,381L674,386L670,386L667,392L664,394L664,398L645,401L607,405L576,408L580,405L578,400L582,396L580,395L584,391Z"/><path class="m-st on" data-st="UT" d="M251,269L290,275L288,293L314,296L306,367L235,357Z"/><path class="m-st" d="M771,324L771,324L771,324ZM776,321L781,318L778,325L777,335L774,335L774,328ZM771,322L770,323L771,322ZM690,347L691,350L695,352L699,349L701,351L713,343L713,340L719,325L718,323L724,325L726,316L729,317L733,309L733,303L741,308L742,304L745,307L752,309L753,311L753,314L752,320L755,318L757,321L762,321L768,324L768,333L771,338L769,342L776,340L779,346L717,360L697,363L669,368L676,364L681,356L685,353Z"/><path class="m-st" d="M166,151L166,151L166,151ZM171,129L171,129L171,129ZM171,126L171,126L171,126ZM170,128L170,128L170,128ZM168,135L171,139L170,141ZM168,124L168,124L168,124ZM167,125L167,125L167,125ZM168,120L168,120L168,120ZM165,127L170,127L168,131ZM165,125L165,125L165,125ZM238,137L228,183L228,191L203,185L201,186L190,185L187,186L183,185L174,185L171,182L161,183L155,179L156,174L154,169L149,166L142,164L148,157L145,156L146,151L146,136L145,129L147,125L153,132L164,136L167,136L168,141L162,145L169,141L169,144L165,153L169,151L170,143L173,140L171,135L173,135L174,126L171,125L172,121Z"/><path class="m-st" d="M603,219L603,219L603,219ZM598,222L598,222L598,222ZM556,193L556,193L556,193ZM556,196L556,196L556,196ZM554,195L554,195L554,195ZM553,197L553,197L553,197ZM553,194L553,194L553,194ZM552,193L552,193L552,193ZM553,198L553,198L553,198ZM550,194L550,194L550,194ZM538,200L544,199L550,195L553,196L551,201L553,199L557,201L558,202L558,202L561,205L575,207L579,209L587,210L587,212L592,214L592,220L592,220L595,224L591,231L592,235L596,229L598,227L602,220L602,223L598,234L598,240L596,246L597,250L595,258L598,271L561,274L560,272L555,271L553,264L554,261L552,257L550,251L548,248L542,245L542,243L533,239L530,236L530,226L531,224L528,221L530,215L535,212L534,201Z"/><path class="m-st on" data-st="NE" d="M384,267L457,269L463,274L465,272L473,272L481,275L484,278L486,286L489,291L489,295L491,297L494,312L496,317L500,323L408,322L409,304L382,302Z"/><path class="m-st" d="M681,395L693,389L711,387L715,392L732,389L752,402L749,404L745,411L743,420L735,429L728,433L729,435L724,441L720,441L716,433L714,433L711,426L707,424L704,419L693,412L686,404L679,401Z"/><path class="m-st on" data-st="ID" d="M228,191L228,183L238,137L250,140L246,158L249,164L248,169L252,173L255,180L262,186L256,201L256,204L258,207L263,203L265,205L265,210L268,216L267,219L271,221L272,227L280,229L281,227L291,229L293,225L297,231L290,275L251,269L212,261L219,229L222,223L218,220L219,217L223,212L225,208L232,199Z"/><path class="m-st" d="M173,252L173,252L212,261L251,269L235,357L233,371L230,374L228,371L222,371L220,390L201,363L184,338L160,304Z"/><path class="m-st" d="M773,191L796,184L796,189L798,193L793,198L794,202L792,212L796,227L785,230L782,216L777,208L777,201L775,198Z"/><path class="m-st" d="M606,495L606,495L606,495ZM599,495L599,495L599,495ZM595,505L595,505L595,505ZM584,514L584,514L584,514ZM581,514L581,514L581,514ZM578,515L578,515L578,515ZM558,507L558,507L558,507ZM523,447L566,445L568,447L568,454L571,456L563,472L562,481L591,479L590,485L596,493L592,496L594,499L597,495L599,498L598,503L595,503L598,508L602,508L604,514L592,509L587,514L583,510L578,516L569,512L564,504L559,503L553,509L539,505L529,507L528,505L531,500L530,495L532,486L532,480L527,472L524,465Z"/><path class="m-st" d="M817,241L819,243L816,244ZM815,242L815,242L815,242ZM816,245L816,245L816,245ZM814,251L814,251L814,251ZM810,249L808,237L813,235L816,240L814,240L815,247Z"/></svg>
+          <div class="ca-tag">Canada, game on!<small>Distributed by GoBa Sports</small></div>
+          <button type="button" class="pin" data-pin="cos" style="left:38.42%;top:56.37%" aria-label="Show Colorado Springs Scheels"><i class="s"></i><span class="tip">Colorado Springs, CO</span></button><button type="button" class="pin" data-pin="mer" style="left:23.53%;top:39.11%" aria-label="Show Meridian / Boise Scheels"><i class="s"></i><span class="tip">Meridian, ID</span></button><button type="button" class="pin" data-pin="op" style="left:53.11%;top:57.06%" aria-label="Show Overland Park Scheels and Fat Brain Toys Overland Park"><i class="s"></i><i class="f"></i><span class="tip">Overland Park, KS · 2 stores</span></button><button type="button" class="pin" data-pin="ep" style="left:54.29%;top:39.12%" aria-label="Show Eden Prairie Scheels"><i class="s"></i><span class="tip">Eden Prairie, MN</span></button><button type="button" class="pin" data-pin="far" style="left:49.74%;top:33.36%" aria-label="Show Fargo Scheels"><i class="s"></i><span class="tip">Fargo, ND</span></button><button type="button" class="pin" data-pin="oma" style="left:50.8%;top:50.06%" aria-label="Show Fat Brain Toys Omaha"><i class="f"></i><span class="tip">Omaha, NE</span></button><button type="button" class="pin" data-pin="sf" style="left:49.94%;top:43.35%" aria-label="Show Sioux Falls Scheels"><i class="s"></i><span class="tip">Sioux Falls, SD</span></button><button type="button" class="pin" data-pin="cp" style="left:48.6%;top:82.2%" aria-label="Show Cedar Park Scheels"><i class="s"></i><span class="tip">Cedar Park, TX</span></button><button type="button" class="pin" data-pin="col" style="left:50.02%;top:74.52%" aria-label="Show The Colony Scheels"><i class="s"></i><span class="tip">The Colony, TX</span></button><button type="button" class="pin" data-pin="san" style="left:28.66%;top:49.81%" aria-label="Show Sandy Scheels"><i class="s"></i><span class="tip">Sandy, UT</span></button>
+        </div>
+      </div>
+      <div class="r-list">
+        <div class="r-us" style="display:contents">
+          <div class="r-list-head"><b id="r-count">All 11 stores</b><button type="button" id="r-all" hidden>Show all</button></div>
+          <ul class="r-stores" id="r-stores"><li class="r-store" data-pin="cos" id="store-0"><span class="st s" aria-hidden="true">CO</span><h3><small>SCHEELS</small>Colorado Springs Scheels</h3><address>1226 Interquest Parkway<br>Colorado Springs, CO 80921</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Colorado+Springs+Scheels+1226+Interquest+Parkway%2C+Colorado+Springs%2C+CO+80921" target="_blank" rel="noopener noreferrer" aria-label="View Colorado Springs Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+17192206444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 719-220-6444</a></div></li><li class="r-store" data-pin="mer" id="store-1"><span class="st s" aria-hidden="true">ID</span><h3><small>SCHEELS</small>Meridian / Boise Scheels</h3><address>700 S Wayfinder Ave<br>Meridian, ID 83642</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Meridian+%2F+Boise+Scheels+700+S+Wayfinder+Ave%2C+Meridian%2C+ID+83642" target="_blank" rel="noopener noreferrer" aria-label="View Meridian / Boise Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+12083477005"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 208-347-7005</a></div></li><li class="r-store" data-pin="op" id="store-2"><span class="st s" aria-hidden="true">KS</span><h3><small>SCHEELS</small>Overland Park Scheels</h3><address>6503 W 135th St Ste 88<br>Overland Park, KS 66223</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Overland+Park+Scheels+6503+W+135th+St+Ste+88%2C+Overland+Park%2C+KS+66223" target="_blank" rel="noopener noreferrer" aria-label="View Overland Park Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+19138973030"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 913-897-3030</a></div></li><li class="r-store" data-pin="op" id="store-3"><span class="st f" aria-hidden="true">KS</span><h3><small>Fat Brain Toys</small>Fat Brain Toys Overland Park</h3><address>5601 W 135th St Ste 2230<br>Overland Park, KS 66223</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Fat+Brain+Toys+%E2%80%94+Overland+Park+5601+W+135th+St+Ste+2230%2C+Overland+Park%2C+KS+66223" target="_blank" rel="noopener noreferrer" aria-label="View Fat Brain Toys Overland Park on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a></div></li><li class="r-store" data-pin="ep" id="store-4"><span class="st s" aria-hidden="true">MN</span><h3><small>SCHEELS</small>Eden Prairie Scheels</h3><address>8301 Flying Cloud Drive<br>Eden Prairie, MN 55344</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Eden+Prairie+Scheels+8301+Flying+Cloud+Drive%2C+Eden+Prairie%2C+MN+55344" target="_blank" rel="noopener noreferrer" aria-label="View Eden Prairie Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+19528260067"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 952-826-0067</a></div></li><li class="r-store" data-pin="far" id="store-5"><span class="st s" aria-hidden="true">ND</span><h3><small>SCHEELS</small>Fargo Scheels</h3><address>1551 45th St S<br>Fargo, ND 58103</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Fargo+Scheels+1551+45th+St+S%2C+Fargo%2C+ND+58103" target="_blank" rel="noopener noreferrer" aria-label="View Fargo Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+17012982918"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 701-298-2918</a></div></li><li class="r-store" data-pin="oma" id="store-6"><span class="st f" aria-hidden="true">NE</span><h3><small>Fat Brain Toys</small>Fat Brain Toys Omaha</h3><address>16909 Burke St Ste 131<br>Omaha, NE 68118</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Fat+Brain+Toys+%E2%80%94+Omaha+16909+Burke+St+Ste+131%2C+Omaha%2C+NE+68118" target="_blank" rel="noopener noreferrer" aria-label="View Fat Brain Toys Omaha on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a></div></li><li class="r-store" data-pin="sf" id="store-7"><span class="st s" aria-hidden="true">SD</span><h3><small>SCHEELS</small>Sioux Falls Scheels</h3><address>2101 W 41st St Ste 25A<br>Sioux Falls, SD 57105</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Sioux+Falls+Scheels+2101+W+41st+St+Ste+25A%2C+Sioux+Falls%2C+SD+57105" target="_blank" rel="noopener noreferrer" aria-label="View Sioux Falls Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+16053347767"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 605-334-7767</a></div></li><li class="r-store" data-pin="cp" id="store-8"><span class="st s" aria-hidden="true">TX</span><h3><small>SCHEELS</small>Cedar Park Scheels</h3><address>2150 Cedarview Drive<br>Cedar Park, TX 78613</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Cedar+Park+Scheels+2150+Cedarview+Drive%2C+Cedar+Park%2C+TX+78613" target="_blank" rel="noopener noreferrer" aria-label="View Cedar Park Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a></div></li><li class="r-store" data-pin="col" id="store-9"><span class="st s" aria-hidden="true">TX</span><h3><small>SCHEELS</small>The Colony Scheels</h3><address>4450 Destination Drive<br>The Colony, TX 75056</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=The+Colony+Scheels+4450+Destination+Drive%2C+The+Colony%2C+TX+75056" target="_blank" rel="noopener noreferrer" aria-label="View The Colony Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+14698547500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 469-854-7500</a></div></li><li class="r-store" data-pin="san" id="store-10"><span class="st s" aria-hidden="true">UT</span><h3><small>SCHEELS</small>Sandy Scheels</h3><address>11282 S State St<br>Sandy, UT 84070</address><div class="r-actions"><a class="r-btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Sandy+Scheels+11282+S+State+St%2C+Sandy%2C+UT+84070" target="_blank" rel="noopener noreferrer" aria-label="View Sandy Scheels on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>View on map</a><a class="r-btn" href="tel:+18019487080"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 801-948-7080</a></div></li></ul>
+        </div>
+        <div class="r-ca">
+          <div class="goba"><img src="assets/retailers/goba.png" alt="GoBa Sports Group" loading="lazy"></div>
+          <h3>Canada, game on!</h3>
+          <p>The battle has crossed the border. Through our Canadian distribution partner, GoBa Sports, Battle Toss is bringing friendly competition and unforgettable game days to communities across Canada.</p>
+          <div class="r-actions"><a class="r-btn map" href="https://gobasports.com" target="_blank" rel="noopener noreferrer">Explore Canadian retailers</a><a class="r-btn" href="https://www.amazon.ca/s?k=battle+toss" target="_blank" rel="noopener noreferrer">Shop Amazon.ca</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="r-foot"><span>Availability may vary by location. Call ahead to check stock.</span><span>Prefer it shipped? <a href="product.html">Order online</a></span></div>
   </div>
 </section>
 
@@ -575,6 +658,43 @@ const PRICING = { game:149, bag:29.99, pack:19.99, addonOff:0.30 };
   }
   document.getElementById('reset').addEventListener('click',init);
   init();
+})();
+
+/* Retail partners: market toggle, map pins and store list */
+(function(){
+  const root=document.getElementById('stores'); if(!root) return;
+  const body=root.querySelector('.r-body'), stage=root.querySelector('.r-stage');
+  const pins=[...root.querySelectorAll('.pin')], stores=[...root.querySelectorAll('.r-store')];
+  const count=document.getElementById('r-count'), all=document.getElementById('r-all'), list=document.getElementById('r-stores');
+  const states=[...root.querySelectorAll('.m-st.on')];
+  root.querySelectorAll('.r-toggle button').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.dataset.m; body.dataset.m=m;
+    root.querySelectorAll('.r-toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    root.querySelectorAll('.r-online').forEach(o=>o.hidden=o.dataset.for!==m);
+    root.querySelectorAll('.r-map-top .r-us').forEach(e=>e.style.display=m==='us'?'':'none');
+    root.querySelectorAll('.r-map-top .r-ca').forEach(e=>e.style.display=m==='ca'?'':'none');
+  }));
+  root.querySelectorAll('.r-map-top .r-ca').forEach(e=>e.style.display='none');
+  function select(k){
+    pins.forEach(p=>p.classList.toggle('on',p.dataset.pin===k));
+    let n=0, first=null;
+    stores.forEach(s=>{ const on=s.dataset.pin===k; s.classList.toggle('on',on); s.hidden=k&&!on; if(on){n++; first=first||s;} });
+    const st=first&&first.querySelector('.st').textContent;
+    states.forEach(p=>p.classList.toggle('hot',!!st&&p.dataset.st===st));
+    count.textContent = k ? n+' store'+(n>1?'s':'')+' in '+first.querySelector('address').innerHTML.split('<br>')[1].replace(/ \d+$/,'') : 'All 11 stores';
+    all.hidden=!k; list.scrollTop=0;
+  }
+  pins.forEach(p=>p.addEventListener('click',()=>select(p.classList.contains('on')?null:p.dataset.pin)));
+  all.addEventListener('click',()=>{select(null); all.blur();});
+  stores.forEach(s=>{
+    s.addEventListener('mouseenter',()=>pins.forEach(p=>p.classList.toggle('on',p.dataset.pin===s.dataset.pin)));
+    s.addEventListener('mouseleave',()=>{ if(all.hidden) pins.forEach(p=>p.classList.remove('on')); });
+  });
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    pins.forEach((p,i)=>p.style.animationDelay=(i*70)+'ms');
+    stage.classList.add('ready');
+    new IntersectionObserver(([e],o)=>{ if(e.isIntersecting){ stage.classList.add('drop'); o.disconnect(); } },{threshold:.35}).observe(stage);
+  }
 })();
 </script>
 </body>
