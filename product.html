@@ -51,9 +51,9 @@ header.site nav a:hover{color:var(--red)}
 .gallery{position:sticky;top:96px}
 .main-img{background:var(--grey);border-radius:28px;overflow:hidden;aspect-ratio:1}
 .main-img img{width:100%;height:100%;object-fit:contain;padding:28px;transition:opacity .2s}
-.main-img img.photo{object-fit:cover;padding:0}
+.main-img img.photo{object-fit:cover;padding:0;object-position:center 40%}
 .thumbs img{object-position:center}
-.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:12px}
 .thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--grey);aspect-ratio:1;cursor:pointer;padding:0}
 .thumbs button[aria-current="true"]{border-color:var(--black)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -159,6 +159,12 @@ tfoot td:last-child{background:#FAFAFA}
 .scene-grid figure:hover img{transform:scale(1.04)}
 .scene-grid figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
 @media (max-width:860px){.scenes{padding:72px 0 8px}.scene-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px;gap:10px}.scene-grid .s-wide{grid-column:1/-1;grid-row:auto;height:220px}.scene-grid figcaption{font-size:12px;left:10px;bottom:10px}}
+.scene-tall{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.scene-tall figure{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:var(--grey)}
+.scene-tall img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.scene-tall figure:hover img{transform:scale(1.04)}
+.scene-tall figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+@media (max-width:860px){.scene-tall{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.scene-tall figcaption{font-size:12px;left:10px;bottom:10px}}
 .why{padding:110px 0}
 .why h2{margin-bottom:48px;max-width:14ch}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
@@ -336,6 +342,12 @@ footer.site a:hover{color:var(--yellow)}
       <figure><img src="assets/lifestyle/bag-packed.jpg" alt="The game packed in its carry bag on the lawn" loading="lazy"><figcaption>Packs up in minutes</figcaption></figure>
       <figure><img src="assets/lifestyle/balls-in-columns.jpg" alt="Balls dropping into the wooden columns" loading="lazy"><figcaption>Every toss counts</figcaption></figure>
     </div>
+    <div class="scene-tall">
+      <figure><img src="assets/lifestyle/p-family-highfive.jpg" alt="A family high-fiving behind the Battle Toss board" loading="lazy"><figcaption>Win together</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-boy-throw.jpg" alt="A boy tossing a red ball at Battle Toss on a patio" loading="lazy"><figcaption>Aim. Toss.</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-board-patio.jpg" alt="Battle Toss on a brick patio by a flower bed" loading="lazy"><figcaption>Patio ready</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-columns.jpg" alt="Red and yellow balls stacked in the columns" loading="lazy"><figcaption>Four in a row</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -439,11 +451,13 @@ const PRESETS = {
    Once the bag or extra ball packs are added, the kit photo leads, then the picked colors. */
 const GAME_IMAGES = [
   { src:'Battle_Toss_2025-03-29_14.png', alt:'Battle Toss game unit with red and yellow balls' },
+  { src:'assets/lifestyle/p-family-highfive.jpg', alt:'A family high-fiving behind the Battle Toss board in a backyard' },
+  { src:'assets/lifestyle/p-board-patio.jpg', alt:'Battle Toss standing on a brick patio beside a flower bed' },
+  { src:'assets/lifestyle/p-boy-throw.jpg', alt:'A boy winding up to toss a red ball at Battle Toss' },
   { src:'assets/lifestyle/garden-board.jpg', alt:'Battle Toss set up in Ground Mode in a garden at sunset' },
   { src:'assets/lifestyle/family-toss.jpg', alt:'A boy tossing a ball while his family cheers' },
-  { src:'assets/lifestyle/balls-in-columns.jpg', alt:'Red and yellow balls dropping into the columns' },
+  { src:'assets/lifestyle/p-columns.jpg', alt:'Close-up of red and yellow balls stacked in the columns' },
   { src:'assets/lifestyle/ground-family-bbq.jpg', alt:'Battle Toss in Ground Mode at a backyard cookout' },
-  { src:'assets/lifestyle/grandparents.jpg', alt:'A grandparent couple getting ready to play' },
   { src:'assets/lifestyle/ball-in-flight.jpg', alt:'A yellow ball flying toward the basket' },
   { src:'image_79_1.png', alt:'Battle Toss in Wall Mode' }
 ];

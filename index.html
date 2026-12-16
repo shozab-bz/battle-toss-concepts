@@ -227,6 +227,12 @@ footer.site a:hover{color:var(--yellow)}
 .howwin .styles h2{color:var(--white);margin-bottom:32px}
 
 /* crew lifestyle */
+.crew-tall{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.crew-tall figure{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:9/16;background:#c9a46b}
+.crew-tall img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.crew-tall figure:hover img{transform:scale(1.04)}
+.crew-tall figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+@media (max-width:860px){.crew-tall{grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.crew-tall figcaption{font-size:12px;left:10px;bottom:10px}}
 .crew{padding:120px 0;background:var(--wood)}
 .crew h2{margin-bottom:16px}
 .crew p.lede{margin-bottom:44px;color:#3b2a17}
@@ -553,6 +559,12 @@ footer.site a:hover{color:var(--yellow)}
       <figure class="c-tall"><img src="assets/lifestyle/couple-cheer.jpg" alt="A couple laughing and pointing after a winning toss" loading="lazy"><figcaption><b>Date night, with a rivalry.</b>Game night for two.</figcaption></figure>
       <figure><img src="assets/lifestyle/grandparents.jpg" alt="A grandparent couple smiling with red balls in hand" loading="lazy" style="object-position:50% 25%"><figcaption><b>Good times span generations.</b>Play at your own pace.</figcaption></figure>
       <figure><img src="assets/lifestyle/kids-faceoff.jpg" alt="Two kids facing off with red and yellow balls" loading="lazy"><figcaption><b>Red vs. yellow.</b>The rivalry starts early.</figcaption></figure>
+    </div>
+    <div class="crew-tall">
+      <figure><img src="assets/lifestyle/p-family-highfive.jpg" alt="A family high-fiving behind the Battle Toss board" loading="lazy"><figcaption>Backyard wins</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-boy-throw.jpg" alt="A boy winding up to toss a red ball" loading="lazy"><figcaption>Easy to learn</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-board-patio.jpg" alt="Battle Toss set up on a brick patio" loading="lazy"><figcaption>Sets up anywhere</figcaption></figure>
+      <figure><img src="assets/lifestyle/p-columns.jpg" alt="Red and yellow balls stacked in the columns" loading="lazy"><figcaption>Every toss counts</figcaption></figure>
     </div>
   </div>
 </section>
