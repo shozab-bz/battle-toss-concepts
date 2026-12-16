@@ -316,6 +316,7 @@ footer.site a:hover{color:var(--yellow)}
 .r-foot a{color:var(--ink);font-weight:600}
 .r-online[hidden]{display:none}
 .r-store[hidden]{display:none}
+.r-list{scroll-margin-top:96px}
 .r-more{display:none!important;margin:4px 16px 16px;width:calc(100% - 32px);font:600 15px var(--body);color:var(--ink);background:none;border:1.5px solid #3a3a3a;border-radius:999px;min-height:48px;cursor:pointer}
 .r-more[hidden]{display:none!important}
 .r-stage.ready:not(.drop) .pin{opacity:0}
@@ -676,6 +677,7 @@ const PRICING = { game:149, bag:29.99, pack:19.99, addonOff:0.30 };
   const body=root.querySelector('.r-body'), stage=root.querySelector('.r-stage');
   const pins=[...root.querySelectorAll('.pin')], stores=[...root.querySelectorAll('.r-store')];
   const more=document.getElementById('r-more');
+  const mapEl=root.querySelector('.r-map'), listEl=root.querySelector('.r-list');
   const count=document.getElementById('r-count'), all=document.getElementById('r-all'), list=document.getElementById('r-stores');
   const states=[...root.querySelectorAll('.m-st.on')];
   root.querySelectorAll('.r-toggle button').forEach(b=>b.addEventListener('click',()=>{
@@ -691,9 +693,8 @@ const PRICING = { game:149, bag:29.99, pack:19.99, addonOff:0.30 };
     states.forEach(p=>p.classList.toggle('hot',!!st&&p.dataset.st===st));
     count.textContent = k ? n+' store'+(n>1?'s':'')+' in '+first.querySelector('address').innerHTML.split('<br>')[1].replace(/ \d+$/,'') : 'All 11 stores';
     all.hidden=!k; list.scrollTop=0;
-    if(k){ list.classList.remove('collapsed'); more.hidden=true; if(innerWidth<=960) list.scrollIntoView({block:'start'}); }
+    if(k){ list.classList.remove('collapsed'); more.hidden=true; if(innerWidth<=960) listEl.scrollIntoView({block:"start"}); }
   }
-  const mapEl=root.querySelector('.r-map'), listEl=root.querySelector('.r-list');
   const sync=()=>{ listEl.style.setProperty('--maph', innerWidth>960 ? mapEl.offsetHeight+'px' : 'auto'); };
   addEventListener('resize',sync); sync(); if(document.fonts) document.fonts.ready.then(sync);
   pins.forEach(p=>p.addEventListener('click',()=>select(p.classList.contains('on')?null:p.dataset.pin)));
